@@ -136,7 +136,10 @@ tr.top{background:#e6f6ef;font-weight:620}
 #resultsPanel p{margin:10px 0 0;max-width:1000px}
 #resultsPanel .fine,.small{font-size:14px;color:var(--soft)}
 #team h3{font-weight:450;font-size:24px;letter-spacing:-.025em;margin:10px 0 23px}
-.authors{font-size:19px;max-width:920px}
+.authors{font-size:19px;max-width:920px;text-wrap:balance}
+.authors a,.authors span{white-space:nowrap}
+.authors a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aeb8c6;text-decoration-thickness:1px}
+.authors a:hover,.authors a:focus-visible{color:var(--brand);text-decoration-color:currentColor}
 .institutes,.links{display:flex;gap:23px;flex-wrap:wrap;margin:18px 0 7px}
 .links{margin:27px 0 0}
 .links span{color:var(--soft)}

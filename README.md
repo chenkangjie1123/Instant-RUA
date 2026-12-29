@@ -64,10 +64,10 @@ The example computes a plan from one observation. CF is the shortened trajectory
 
 ## Controllers
 
-| Setting | Initial experience | What happens on a new visit |
+| <sub>Setting</sub> | <sub>Initial experience</sub> | <sub>What happens on a new visit</sub> |
 | --- | --- | --- |
-| [Prepared](instant_rua/prepared) | Fixed programs and geometric skills | Try a skill or choose among aligned programs with a learned selector. |
-| [Online](instant_rua/memory.py) | Empty memory per task | Ask Fast-RUA on the first visit. Compile successful tool calls and match them on subsequent visits. |
+| <sub>[Prepared](instant_rua/prepared)</sub> | <sub>Fixed programs and geometric skills</sub> | <sub>Try a skill or choose among aligned programs with a learned selector.</sub> |
+| <sub>[Online](instant_rua/memory.py)</sub> | <sub>Empty memory per task</sub> | <sub>Ask Fast-RUA on the first visit. Compile successful tool calls and match them on subsequent visits.</sub> |
 
 Both controllers use [execution feedback](instant_rua/repair.py) to recover locally or [hand back control](instant_rua/controller.py) with the remaining action budget. The online controller uses no prepared library, handwritten task skills or fitted selector. Neither controller updates the language model.
 

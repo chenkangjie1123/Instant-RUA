@@ -1,22 +1,27 @@
 <div align="left">
 
-<h3><img src="assets/bolt.svg" width="32" alt="⚡" valign="middle"> <strong>Instant-RUA:</strong> <small>Less Reasoning through Skill and Program Reuse for Robot-Use Agents</small></h3>
+<h2><img src="assets/bolt.svg" width="36" height="32" align="absmiddle" alt=""> Instant-RUA: Less Reasoning through Skill and Program Reuse</h2>
 
 <sub>
-<a href="https://github.com/chenkangjie1123" title="Kangjie Chen"><img src="assets/authors/kangjie-chen.svg" width="18" height="18" alt="" valign="middle">&nbsp;<strong>Kangjie&nbsp;Chen</strong></a><sup>1*</sup>&nbsp; <a href="#profile-xiangyu-li" title="Xiangyu Li · Profile pending"><img src="assets/authors/xiangyu-li.svg" width="18" height="18" alt="" valign="middle">&nbsp;<strong>Xiangyu&nbsp;Li</strong></a><sup>1*</sup>&nbsp; <a href="#profile-boyi-sun" title="Boyi Sun · Profile pending"><img src="assets/authors/boyi-sun.svg" width="18" height="18" alt="" valign="middle">&nbsp;<strong>Boyi&nbsp;Sun</strong></a><sup>2</sup>&nbsp; <a href="#profile-wenxuan-zeng" title="Wenxuan Zeng · Profile pending"><img src="assets/authors/wenxuan-zeng.svg" width="18" height="18" alt="" valign="middle">&nbsp;<strong>Wenxuan&nbsp;Zeng</strong></a><sup>3</sup>&nbsp; <a href="https://scholar.google.com/citations?user=XM2n3scAAAAJ&amp;hl=en" title="Choo Sin Wai"><img src="assets/authors/choo-sin-wai.svg" width="18" height="18" alt="" valign="middle">&nbsp;<strong>Choo&nbsp;Sin&nbsp;Wai</strong></a><sup>3</sup>&nbsp; <a href="#profile-dake-zhong" title="Dake Zhong · Profile pending"><img src="assets/authors/dake-zhong.svg" width="18" height="18" alt="" valign="middle">&nbsp;<strong>Dake&nbsp;Zhong</strong></a><sup>3</sup><br>
-<a href="https://wangpuyi.github.io/" title="Puyi Wang"><img src="assets/authors/puyi-wang.svg" width="18" height="18" alt="" valign="middle">&nbsp;<strong>Puyi&nbsp;Wang</strong></a><sup>4</sup>&nbsp; <a href="#profile-jinlong-wang" title="Jinlong Wang · Profile pending"><img src="assets/authors/jinlong-wang.svg" width="18" height="18" alt="" valign="middle">&nbsp;<strong>Jinlong&nbsp;Wang</strong></a><sup>5</sup>&nbsp; <a href="https://eastbeanzhang.github.io/" title="Dongbin Zhang"><img src="assets/authors/dongbin-zhang.svg" width="18" height="18" alt="" valign="middle">&nbsp;<strong>Dongbin&nbsp;Zhang</strong></a><sup>1</sup>&nbsp; <a href="#profile-yu-zhang" title="Yu Zhang · Profile pending"><img src="assets/authors/yu-zhang.svg" width="18" height="18" alt="" valign="middle">&nbsp;<strong>Yu&nbsp;Zhang</strong></a><sup>1</sup>&nbsp; <a href="https://scholar.google.com/citations?user=697UEEIAAAAJ&amp;hl=en" title="Xianming Liu"><img src="assets/authors/xianming-liu.svg" width="18" height="18" alt="" valign="middle">&nbsp;<strong>Xianming&nbsp;Liu</strong></a><sup>1</sup>&nbsp; <a href="#profile-boyang-wang" title="Boyang Wang · Profile pending"><img src="assets/authors/boyang-wang.svg" width="18" height="18" alt="" valign="middle">&nbsp;<strong>Boyang&nbsp;Wang</strong></a><sup>1&dagger;</sup>
+<a href="https://github.com/chenkangjie1123"><strong>Kangjie&nbsp;Chen</strong></a><sup>1*</sup>,&nbsp; <a href="#profile-xiangyu-li"><strong>Xiangyu&nbsp;Li</strong></a><sup>1*</sup>,&nbsp; <a href="#profile-boyi-sun"><strong>Boyi&nbsp;Sun</strong></a><sup>2</sup>,&nbsp; <a href="#profile-wenxuan-zeng"><strong>Wenxuan&nbsp;Zeng</strong></a><sup>3</sup>,&nbsp; <a href="https://scholar.google.com/citations?user=XM2n3scAAAAJ&amp;hl=en"><strong>Choo&nbsp;Sin&nbsp;Wai</strong></a><sup>3</sup>,&nbsp; <a href="#profile-dake-zhong"><strong>Dake&nbsp;Zhong</strong></a><sup>3</sup>,<br>
+<a href="https://wangpuyi.github.io/"><strong>Puyi&nbsp;Wang</strong></a><sup>4</sup>,&nbsp; <a href="#profile-jinlong-wang"><strong>Jinlong&nbsp;Wang</strong></a><sup>5</sup>,&nbsp; <a href="https://eastbeanzhang.github.io/"><strong>Dongbin&nbsp;Zhang</strong></a><sup>1</sup>,&nbsp; <a href="#profile-yu-zhang"><strong>Yu&nbsp;Zhang</strong></a><sup>1</sup>,&nbsp; <a href="https://scholar.google.com/citations?user=697UEEIAAAAJ&amp;hl=en"><strong>Xianming&nbsp;Liu</strong></a><sup>1</sup>,&nbsp; <a href="#profile-boyang-wang"><strong>Boyang&nbsp;Wang</strong></a><sup>1&dagger;</sup>
 </sub>
 
 <sub><strong>¹ XPENG &nbsp; ² UCAS &nbsp; ³ THU &nbsp; ⁴ CUHK &nbsp; ⁵ PKU</strong> &nbsp; · &nbsp; * Equal contribution &nbsp; † Corresponding author</sub>
 
-[![Project Page](assets/project.svg)](https://chenkangjie1123.github.io/Instant-RUA/)
-[![Paper PDF](assets/paper.svg)](https://chenkangjie1123.github.io/Instant-RUA/assets/instant-rua.pdf)
-[![35 Demos](assets/demos.svg)](https://chenkangjie1123.github.io/Instant-RUA/?demo=n021#demos)
-[![GPU Setup](assets/gpu.svg)](docs/LIBERO.md)
+<a href="https://chenkangjie1123.github.io/Instant-RUA/"><img src="assets/project.svg" alt="Project Page" height="23"></a>
+<a href="https://chenkangjie1123.github.io/Instant-RUA/assets/instant-rua.pdf"><img src="assets/paper.svg" alt="Paper PDF" height="23"></a>
+<a href="https://chenkangjie1123.github.io/Instant-RUA/?demo=n021#demos"><img src="assets/demos.svg" alt="35 Demos" height="23"></a>
+<a href="docs/LIBERO.md"><img src="assets/gpu.svg" alt="GPU Setup" height="23"></a>
 
-<a href="https://chenkangjie1123.github.io/Instant-RUA/?demo=n021#demos"><img src="assets/transfer.gif" width="100%" alt="Instant-RUA finishes two RoboDojo towers and two LIBERO tasks while Fast-RUA is still waiting for a model response. Both agents eventually succeed."></a>
+<a href="https://chenkangjie1123.github.io/Instant-RUA/?demo=n021#demos">
+  <picture>
+    <source type="image/webp" srcset="assets/transfer.webp">
+    <img src="assets/transfer.gif" width="100%" alt="Instant-RUA on the left and Fast-RUA on the right. The top row compares block stacking in RoboDojo. The bottom row compares two kitchen tasks in LIBERO.">
+  </picture>
+</a>
 
-<sub>Four matched starts, one clock per pair. Both agents succeed. Each clip stops when Instant-RUA finishes. RoboDojo shows control time. LIBERO uses recorded event times with motion interpolated within commands. <a href="https://chenkangjie1123.github.io/Instant-RUA/#demos">Watch the full trials →</a></sub>
+<sub>Each row shares a clock and stops at the first success. Both agents eventually solve all four tasks. RoboDojo (top) shows control time after reset at 6× then 10× playback. LIBERO (bottom) shows wall time at 1× with motion interpolated within commands.</sub>
 
 </div>
 
@@ -66,7 +71,7 @@ The example computes a plan from one observation. CF is the shortened trajectory
 
 Both controllers use [execution feedback](instant_rua/repair.py) to recover locally or [hand back control](instant_rua/controller.py) with the remaining action budget. The online controller uses no prepared library, handwritten task skills or fitted selector. Neither controller updates the language model.
 
-## ⚡ Results
+## Results
 
 **Prepared** uses a fixed program library and geometric skills across six suites. **Online** starts with empty memory for each of 24 task variants in LIBERO and LIBERO-PRO. All six visits count, including the first attempt and memory updates.
 

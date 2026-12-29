@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instant-RUA: Less Reasoning through Skill and Program Reuse</title>
+<meta name="description" content="Watch Instant-RUA and Fast-RUA tackle the same robot tasks on a shared clock. Explore real simulation recordings, logged model calls and paired results.">
+<link rel="canonical" href="https://chenkangjie1123.github.io/Instant-RUA/">
+<link rel="icon" type="image/svg+xml" href="assets/bolt.svg">
+<link rel="preload" href="assets/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="sheets.js"></script><script defer src="data.js"></script><script defer src="app.js"></script>
+<script defer src="results.js"></script></head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zm0 0v6h5M8 12h8m-8 4h6"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="wordmark" href="#top" aria-label="Instant-RUA home"><img src="assets/bolt.svg" alt=""><span>Instant-<b>RUA</b></span></a>
+<nav aria-label="Project">
+<button class="reel" id="openReel" aria-label="Watch the 45-second demo reel"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="reel-label">Watch <span>45s </span>reel</span></button>
+<a href="#demos">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#team">Team</a>
+<div class="resources">
+<a class="paper" href="assets/instant-rua.pdf" target="_blank" rel="noopener" aria-label="Read the paper (PDF)"><svg aria-hidden="true"><use href="#i-pdf"/></svg>Paper</a>
+<a class="code" href="https://github.com/chenkangjie1123/Instant-RUA" target="_blank" rel="noopener" aria-label="GitHub Code for Instant-RUA"><svg aria-hidden="true"><use href="#i-code"/></svg><span><span>GitHub </span>Code</span></a>
+</div>
+</nav>
+</div></header>
+<dialog id="reel" aria-label="Demonstration reels"><div class="row"><div class="toggle" id="films" role="group" aria-label="Select film"><button data-film="harder" aria-pressed="true">Harder tasks · 45s</button><button data-film="comparison" aria-pressed="false">Original reel · 60s</button></div><button id="closeReel" aria-label="Close short film">×</button></div><video id="film" src="assets/harder.mp4" playsinline muted controls preload="none" aria-label="Side-by-side highlights comparing Instant-RUA and baseline methods"></video><div class="row"><span>Both sides run at the same speed. Each clip starts at reset or controller start and runs through the first success.</span><a id="saveFilm" href="assets/harder.mp4" download="Instant-RUA-harder.mp4">Download MP4</a></div></dialog>
+<main class="wrap">
+<section class="hero" aria-labelledby="title">
+<h1 id="title">From faster reasoning<br>to <em>less reasoning.<svg aria-hidden="true" viewBox="0 0 350 14" preserveAspectRatio="none"><path d="M3 10Q152 -3 346 7Q342 9 345 12Q169 5 4 14Z" fill="#ffca37"/></svg></em></h1>
+<div class="lede"><p>Instant-RUA adapts past programs and geometric skills to new scenes. On familiar tasks, it can finish before Fast-RUA makes its first move.</p>
+<a href="#results"><strong>8.44× faster</strong> across six suites vs. Fast-RUA<sup>★</sup> <svg><use href="#i-right"/></svg></a></div>
+</section>
+<section id="demos" aria-label="Synchronized robot demonstrations">
+<div class="cinema" id="cinema">
+<div class="viewer">
+<div class="racehead"><div class="task-head"><h2 id="task">Three blocks, two arms</h2><span id="context"></span></div><div class="score" id="score"></div></div>
+<p id="goal" hidden></p>
+<div class="match" id="match"></div>
+<div class="transport">
+<button class="ic" id="play" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+<button class="ic" id="reset" title="Replay from start" aria-label="Replay from start"><svg><use href="#i-reset"/></svg></button>
+<output id="now">0.0s</output><input type="range" id="seek" aria-label="Shared elapsed time" min="0" max="10000" value="0" step="1">
+<label class="choose"><select id="mode" aria-label="Playback interval"><option value="lead">First finish</option><option value="full">Full trial</option></select><svg><use href="#i-volume"/></svg></label>
+<label class="choose"><select id="rate" title="Playback speed for both robots" aria-label="Playback speed for both robots"><option value=".5">0.5×</option><option>1×</option><option>2×</option><option>4×</option><option>8×</option><option>16×</option><option>32×</option></select><svg><use href="#i-volume"/></svg></label>
+<button class="ic" id="expand" title="Expand player" aria-label="Expand player"><svg><use href="#i-expand"/></svg></button>
+</div>
+<div id="moments" role="group" aria-label="Inspect a key moment on the shared clock" hidden></div>
+<div class="comparisons" id="methods" role="group" aria-label="Compare Instant-RUA with"></div>
+</div>
+<aside id="playlist" aria-label="More tasks">
+<div class="listhead"><h3>Task library</h3><label class="choose"><select id="filter" aria-label="Filter by suite"><option value="">All suites</option></select><svg><use href="#i-volume"/></svg></label></div>
+<div id="collections" class="toggle" role="group" aria-label="Task collection"><button id="hardTasks" aria-pressed="true">Harder tasks</button><button id="allTasks" aria-pressed="false">All tasks</button></div>
+<div id="choices"></div>
+</aside>
+</div>
+<div class="insight"><span id="fact"></span><div class="shortcuts"><button id="goto" type="button">See first finish</button><button id="move" type="button">See baseline move</button></div></div>
+<details id="evidence">
+<summary>Run details and timing</summary>
+<div id="notes"></div>
+<p>The Harder tasks collection highlights multi-object placement, coordinated arm and base motions, and recovery after a partial attempt. These selected replays do not change the benchmark scores. In these trials, select any key frame to pause both runs at the same time.</p><p>Both sides use the same playback rate. First finish loops the opening through the first success. Full trial keeps playing until both runs end. A completed robot holds its final frame. The amber indicator marks a logged model request. <span id="timing"></span></p>
+<p id="provenance"></p>
+</details>
+</section>
+<section id="method" class="essay">
+<div class="opener"><h2>Reuse the plan.<br><em>Move the contacts.</em></h2><p>When a bowl moves and the stove stays put, the grasp must shift while the release stays where it was. Instant-RUA infers these contacts from past gripper commands and matches each one to the current scene. Nearby motions follow the corresponding contact.</p></div>
+<figure><a target="_blank" href="assets/method.png" aria-label="Open full-resolution method figure"><img loading="lazy" src="assets/method.png" width="2200" height="881" alt="A stored grasp follows a displaced bowl. The release stays aligned with the stove. A failed motion can return control to Fast-RUA star."></a></figure>
+<div class="prose"><div><h3>Act directly</h3><p>A prepared library offers past programs alongside hand-designed geometric skills. A selector can reject a poor match before the robot moves.</p></div><div><h3>Learn on the job</h3><p>Online reuse starts with an empty library. The robot saves successful commands for the next visit, without training the language model.</p></div><div><h3>Recover in place</h3><p>Motion and gripper feedback guide local repairs. If a repair fails, the model resumes from the current scene with the remaining action budget.</p></div></div>
+</section>
+<section id="results" class="essay">
+<div class="opener"><h2>Time saved,<br><em>task by task.</em></h2><p>Success counts every start. Timing compares the same initial states where all methods in a comparison succeeded. We divide mean baseline time by mean Instant-RUA time. A failed attempt with an early exit cannot improve that ratio.</p></div>
+<div class="tabs" id="study" role="group" aria-label="Evaluation"><button data-id="dflash" aria-pressed="true">Six suites</button><button data-id="field">Nine RUA baselines</button><button data-id="visits">Online reuse</button><button data-id="dojo">RoboDojo</button><button data-id="casa">RoboCasa365</button></div>
+<div id="resultsPanel"></div>
+</section>
+<section class="essay" id="team">
+<h2>Instant-RUA</h2><h3>Less Reasoning through Skill and Program Reuse</h3>
+<p class="authors">Kangjie Chen<sup>1*</sup>, Xiangyu Li<sup>1*</sup>, Boyi Sun<sup>2</sup>, Wenxuan Zeng<sup>3</sup>, Choo Sin Wai<sup>3</sup>, Dake Zhong<sup>3</sup>, Puyi Wang<sup>4</sup>, Jinlong Wang<sup>5</sup>, Dongbin Zhang<sup>1</sup>, Yu Zhang<sup>1</sup>, Xianming Liu<sup>1</sup>, Boyang Wang<sup>1†</sup></p>
+<p class="institutes"><span>¹ XPENG</span><span>² UCAS</span><span>³ THU</span><span>⁴ CUHK</span><span>⁵ PKU</span></p>
+<p class="small">* Equal contribution &nbsp; &nbsp; † Corresponding author</p>
+<div class="links">
+<a href="assets/instant-rua.pdf" target="_blank" rel="noopener">Paper PDF</a>
+<a href="https://github.com/chenkangjie1123/Instant-RUA" target="_blank" rel="noopener">GitHub Code</a>
+<a href="https://roboterax.github.io/Fast-RUA/" target="_blank" rel="noopener">Fast-RUA project</a>
+<span>arXiv pending</span>
+</div>
+</section>
+</main>
+<footer class="wrap"><a href="#top">Back to top</a><span>Instant-RUA · Robotics research</span></footer>
+</body></html>

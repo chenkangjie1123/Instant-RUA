@@ -5,6 +5,7 @@ const {demos,stats}=DATA;
 const sec=x=>x.toFixed(2)+' s',mult=x=>x.toFixed(2)+'×',num=(x,d=2)=>x.toFixed(d);
 const cap=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
 const byID=id=>demos.find(d=>d.id===id);
+const compactClock=matchMedia('(max-width: 375px)');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let demo, baseline='native', panes=[],time=0,playing=false,until=0,prev=0,rate=4,version=0;
 let hardOnly=true;
@@ -82,10 +83,12 @@ function pane(m){
   const r=demo.runs[m],box=document.createElement('div');
   box.className='pane';
   const title=names[m];
+  const outcome=demo.supplement?(r.ok?'Solved · ':'Failed · ')+sec(r.time):
+    r.ok?sec(r.time):r.steps===demo.budget?'Budget exhausted':'Failed';
   box.innerHTML=`<div class="view ${demo.dojo?'':'square'}"><canvas width="${demo.dojo?640:480}" height="480" aria-label="${title} on ${demo.title}"></canvas>
     <div class="topline">${title}<span class="cert"><i class="dot"></i><span class="state">Starting</span></span></div>
     <div class="bottomline"><span class="clock"></span><span class="live"></span></div></div>
-    <div class="summary"><strong>${r.ok?sec(r.time):r.steps===demo.budget?'Budget exhausted':'Failed'}</strong><span>${r.steps} steps</span><span>${r.calls} calls</span></div>`;
+    <div class="summary"><strong>${outcome}</strong><span>${r.steps} steps</span><span>${r.calls} calls</span></div>`;
   el('match').append(box);
   const q=sel=>box.querySelector(sel),ctx=q('canvas').getContext('2d',{alpha:false});
   let shown=-1,old='';
@@ -104,7 +107,7 @@ function pane(m){
       const look=Math.min(Math.ceil(rate/3)+1,4);
       for(let j=1;j<=look&&20*(pg+j)<=r.steps;j++)fetchTile(id,m,pg+j);
     }
-    const live=`${x.step} ${x.step===1?'step':'steps'} · ${x.calls} ${x.calls===1?'call':'calls'}`;
+    const live=compactClock.matches?x.calls+(x.calls===1?' call':' calls'):`${x.step} ${x.step===1?'step':'steps'} · ${x.calls} ${x.calls===1?'call':'calls'}`;
     if(liveNode.textContent!==live)liveNode.textContent=live;
     clockNode.textContent=sec(Math.min(t,r.time));
     if(x.state!==old){
@@ -183,6 +186,7 @@ el('notes').onclick=e=>{
   jump((e.detail===0 ? .5 : (e.clientX-r.left)/r.width)*lengthS());focusDemo();
 };
 function controlRoute(){
+  if(demo.id==='coin')return 'The RGB skill deferred before the first action. Both agents used the language model. The time difference includes the effects of DFlash2 and prefix caching.';
   if(demo.id==='d00')return 'Instant-RUA deferred to the model before moving.';
   if(demo.runs.burst.calls>0){
 
@@ -213,11 +217,16 @@ function describe(){
   }
   el('task').textContent=demo.title;el('task').title=demo.task;el('match').setAttribute('aria-label',demo.task);
   el('context').textContent=demo.suite+(demo.fresh?' · New trial':demo.dojo?' · Pilot':'');
-  el('timing').textContent=demo.fresh?'We logged a timestamp after each action. The new runs shared a GPU with other workloads and are excluded from the paper results. The initial joint states and three camera views passed the alignment checks.':'Frames within each motion follow estimated step times from the execution log.';
+  el('timing').textContent=demo.supplement?'We verified the initial robot state and all three camera views. Each action has a recorded timestamp. These selected trials use task-specific RGB skills and stay separate from the paper results.':demo.fresh?'We logged a timestamp after each action. The new runs shared a GPU with other workloads and are excluded from the paper results. The initial joint states and three camera views passed the alignment checks.':'Frames within each motion follow estimated step times from the execution log.';
   el('score').innerHTML=both?`<span>${demo.dojo?'Control':'Wall time'} · ${sec(a.time)} vs. ${sec(b.time)}</span><b>${win?mult(b.time/a.time)+' faster':num((a.time/b.time-1)*100,1)+'% slower'}</b>`:missing?'<b>Both failed</b>':'<b>Success vs. failure</b>';
+  if(demo.supplement&&!both)el('score').innerHTML='<b>'+a.calls+' vs. '+b.calls+' calls</b>';
   const other=snapshot(b,a.time),during=other.state==='think'? `was on model call ${other.calls}`:`had made ${other.calls} model calls`;
   let text;
   if(missing)text=`<b>Neither controller completed the task.</b> Instant-RUA stopped after ${a.steps} steps and ${label} after ${b.steps}. This pair has no speedup score.`;
+  else if(!both&&demo.supplement){
+    const moment=other.step?'had taken '+other.step+' steps':'had yet to move';
+    text='<b>At '+sec(a.time)+', Instant-RUA was done.</b> '+label+' '+moment+' and was on model call '+other.calls+'. It ended without success at '+sec(b.time)+'.';
+  }
   else if(!both)text=`<b>Instant-RUA solved the task in ${a.steps} steps.</b> ${label} ended without success after ${b.steps} steps. This pair has no speedup score.`;
   else if(!win)text=`<b>${label} finished first.</b> Instant-RUA took ${sec(a.time-b.time)} longer on this layout.`;
   else if(!other.step)text=`<b>Instant-RUA finished before ${label} moved.</b> At ${sec(a.time)}, ${label} ${during} and had taken zero steps.`;
@@ -233,7 +242,7 @@ function describe(){
     `Unpaced simulation on ZW810E hardware. The clock follows the measured episode wall time, including model waits. The video replays each recorded action in the simulator. Initial camera images, recorded actions and steps to success were checked. Replaying on another CPU can introduce small numerical differences.${['rehearse','datumrl'].includes(baseline)?' This comparison uses the published 4B baseline configuration against the 27B-backed Instant-RUA.':''}`;
   const view=demo.id==='k039'?why.replace('the right camera','the left camera with a wrist inset'):why;
   const omitted=demo.id==='035'?' The Fast-RUA★ replay did not reproduce the recorded outcome on this CPU and is omitted.':'';
-  el('provenance').textContent=view+omitted+' Fast-RUA uses autoregressive decoding. Fast-RUA★ uses DFlash2 and prefix caching. Both use the same Fast-RUA-27B-RL weights. No agent receives a demonstration video.';
+  el('provenance').textContent=view+omitted+(demo.supplement?' Fast-RUA uses autoregressive decoding. Instant-RUA uses DFlash2 and prefix caching when it calls the same Fast-RUA-27B-RL model. Both receive the same text instruction without a video.':' Fast-RUA uses autoregressive decoding. Fast-RUA★ uses DFlash2 and prefix caching. Both use the same Fast-RUA-27B-RL weights. No agent receives a demonstration video.');
 }
 function loadDemo(id,m,autoplay=true){
   version++;const v=version;clearAlbum();
@@ -248,7 +257,20 @@ function loadDemo(id,m,autoplay=true){
     el('methods').textContent='RoboDojo · Additional trial'+note;
   }
   document.querySelectorAll('.item').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.task===demo.id)));
+  if(demo.supplement){
+    el('methods').textContent=demo.id==='coin'?'Model from step 0 · Includes decoding and cache gains':
+      demo.id==='realign'?'RGB skill · Model took over after 71 steps':'RGB skill · No model calls by Instant-RUA';
+    if(demo.id==='coin'||demo.id==='buttons'){
+      const shortcut=document.createElement('button');
+      shortcut.className='variant';
+      shortcut.textContent=demo.id==='coin'?'Watch the wrist view · Development run':'Watch both zero-call runs';
+      shortcut.onclick=()=>openFilm(demo.id==='coin'?'coin-closeup':'dojo');
+      el('methods').append(shortcut);
+    }
+  }
   const variants={
+    'ruler':['realign','See a second layout with recovery'],
+    'realign':['ruler','See the zero-call layout'],
     '007':['p007','Try the object change'],'p007':['007','See the original objects'],
     'n000':['n010','See the failed layout'],'n010':['n000','See the successful layout'],
     'k009':['k039','See model recovery'],'k039':['k009','See a direct press'],
@@ -337,19 +359,39 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>prev=performance.now());
 let resume=false;
-el('films').onclick=e=>{
-  const f=e.target.dataset.film;
-  if(!f)return;
-  const path='assets/'+f+'.mp4';
-  for(const b of el('films').children)b.setAttribute('aria-pressed',String(b.dataset.film===f));
-  el('film').src=path;el('saveFilm').href=path;el('saveFilm').download='Instant-RUA-'+f+'.mp4';
-  el('film').play().catch(()=>{});
+const filmNotes={
+  dojo:'Instant-RUA finishes the ruler task before Fast-RUA moves. Both comparisons play at 4× and stop at the first success.',
+  'coin-closeup':'Development run only. The front and wrist cameras show the same zero-call deposit at 3×. This is a different layout from the paired test.',
+  'dojo-full':'All four paired trials, including the endings. Both sides share a clock. Playback speeds up during long waits and the current rate appears at the top right.',
+  harder:'Both sides run at the same speed. Each clip runs through the first success.',
+  comparison:'Both sides run at the same speed. Each clip runs through the first success.'
 };
-el('openReel').onclick=()=>{
-  resume=playing;play(false);el('reel').showModal();el('film').currentTime=0;
+function filmAddress(f){
+  if(!location.protocol.startsWith('http'))return;
+  const url=new URL(location.href);
+  if(f)url.searchParams.set('film',f);else url.searchParams.delete('film');
+  history.replaceState(null,'',url);
+}
+function openFilm(f){
+  const button=Array.from(el('films').children).find(b=>b.dataset.film===f);
+  if(!button)return;
+  if(!el('reel').open){
+    resume=playing;play(false);el('reel').showModal();
+  }
+  for(const b of el('films').children)b.setAttribute('aria-pressed',String(b===button));
+  const src='assets/'+f+'.mp4';
+  el('filmNote').textContent=filmNotes[f];
+  el('film').setAttribute('aria-label',button.textContent);
+  el('film').src=src;
+  el('saveFilm').href=src;el('saveFilm').download='Instant-RUA-'+f+'.mp4';
+  filmAddress(f);
   el('film').play().catch(()=>{});
+}
+el('films').onclick=e=>{if(e.target.dataset.film)openFilm(e.target.dataset.film)};
+el('openReel').onclick=()=>openFilm('dojo');
+el('reel').onclose=()=>{
+  el('film').pause();filmAddress(null);if(resume)play(true);
 };
-el('reel').onclose=()=>{el('film').pause();if(resume)play(true)};
 el('closeReel').onclick=()=>el('reel').close();
 el('reel').onclick=e=>{if(e.target===el('reel'))el('reel').close()};
 el('evidence').ontoggle=()=>draw();
@@ -360,6 +402,10 @@ function selectFromAddress(){
   populate();
   loadDemo(chosen?.id,params.get('vs'),!reduced);
   alignChoice();
+  if(params.has('film')){
+    openFilm(params.get('film'));
+    resume=!reduced;
+  }
 }
 function alignChoice(){
   const active=el('choices').querySelector('[aria-pressed=true]');

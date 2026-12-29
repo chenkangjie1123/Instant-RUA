@@ -67,11 +67,27 @@ function results(key){
       const ratio=key=>mult(mean('native',key)/mean('burst',key));
       comparison.push([true,'Block mean','4/4 → 4/4',pair('seconds'),pair('total'),pair('steps'),pair('calls'),ratio('seconds'),ratio('total')]);
     }
-    extra=`<div class="row newheading"><h3>New RoboDojo trials</h3></div><p>Fast-RUA → Instant-RUA on additional layouts. Each pair ran on one accelerator alongside other workloads. We report these trials separately from the paper. The block ratios divide mean times over all four new layouts.</p>${buildRows(['Task · seed / layout','Outcome','Control (s)','Total (s)','Steps','Calls','Control ratio','Total ratio'],comparison)}<p class="fine">The links open synchronized replays. Total time includes reset and recording. A dash means the runs did not both succeed with aligned initial views. Video input time is zero for all agents.</p>`;
+    extra=`<div class="row newheading"><h3>Stacking on additional layouts</h3></div><p>Fast-RUA → Instant-RUA on additional layouts. Each pair ran on one accelerator alongside other workloads. We report these trials separately from the paper. The block ratios divide mean times over all four new layouts.</p>${buildRows(['Task · seed / layout','Outcome','Control (s)','Total (s)','Steps','Calls','Control ratio','Total ratio'],comparison)}<p class="fine">The links open synchronized replays. Total time includes reset and recording. A dash means the runs did not both succeed with aligned initial views. Video input time is zero for all agents.</p>`;
+  }
+  if(tab==='dojo' && typeof skillDemos!=='undefined'){
+    const rows=skillDemos.map(d=>{
+      const x=d.runs.native,y=d.runs.burst;
+      const pair=k=>num(x[k])+' → '+num(y[k]);
+      const solved=r=>r.ok?'Solved':'Failed';
+      const ratio=k=>x.ok&&y.ok?mult(x[k]/y[k]):'—';
+      const name='<button class="rowlink" data-jump="'+d.id+'">'+d.title+'</button>';
+      return [false,name,solved(x)+' → '+solved(y),pair('time'),pair('total'),x.steps+' → '+y.steps,x.calls+' → '+y.calls,ratio('time'),ratio('total')];
+    });
+    extra='<div class="row newheading"><h3>Tool use, counting and precision</h3></div>'+
+      '<p>Four selected RoboDojo pairs with task-specific RGB skills. Fast-RUA → Instant-RUA on matching starts. These examples are separate from the paper and pilot results.</p>'+
+      buildRows(['Replay','Outcome','Control (s)','Total (s)','Steps','Calls','Control ratio','Total ratio'],rows)+
+      '<p class="fine">Only the coin trial has two successes. Instant-RUA called the model before moving on that layout, so its speedup includes DFlash2 and prefix caching. Total time includes reset and recording. The zero-call wrist video shows a separate development run.</p>'+
+      '<div class="studyLinks"><button class="rowlink" data-film="dojo-full">Watch all four comparisons</button><button class="rowlink" data-film="coin-closeup">Coin close-up · Development run</button><a class="rowlink" href="assets/robodojo-trials.csv" download>Download trial data</a></div>'+extra;
   }
   container.innerHTML=`<div class="row"><h3>${title}</h3>${toggle}</div><p>${summary}</p>${grid}<p class="fine">${note}</p>${extra}`;
 }
 for(const id of ['study','resultsPanel'])el(id).onclick=e=>{if(e.target.dataset.id)results(e.target.dataset.id);
+  if(e.target.dataset.film)openFilm(e.target.dataset.film);
   if(e.target.dataset.jump){
     hardOnly=false;el('filter').value='';populate();loadDemo(e.target.dataset.jump,'native');el('cinema').scrollIntoView({block:'start'});
     const active=el('choices').querySelector('[aria-pressed=true]');

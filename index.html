@@ -164,9 +164,9 @@
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/bolt.svg">
 <link rel="preload" href="assets/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="sheets.js"></script><script defer src="data.js"></script><script defer src="app.js"></script>
-<script defer src="results.js"></script></head>
+<link rel="stylesheet" href="style.css?v=dojo1">
+<script defer src="sheets.js"></script><script defer src="data.js"></script><script defer src="robodojo.js?v=1"></script><script defer src="app.js?v=dojo1"></script>
+<script defer src="results.js?v=dojo1"></script></head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zm0 0v6h5M8 12h8m-8 4h6"/></symbol>
@@ -181,7 +181,7 @@
 <header><div class="wrap bar">
 <a class="wordmark" href="#top" aria-label="Instant-RUA home"><img src="assets/bolt.svg" alt=""><span>Instant-<b>RUA</b></span></a>
 <nav aria-label="Project">
-<button class="reel" id="openReel" aria-label="Watch the 45-second demo reel"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="reel-label">Watch <span>45s </span>reel</span></button>
+<button class="reel" id="openReel" aria-label="Watch the 27-second RoboDojo reel"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="reel-label">Watch <span>27s </span>reel</span></button>
 <a href="#demos">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#team">Team</a>
 <div class="resources">
 <a class="paper" href="assets/instant-rua.pdf" target="_blank" rel="noopener" aria-label="Read the paper (PDF)"><svg aria-hidden="true"><use href="#i-pdf"/></svg>Paper</a>
@@ -189,7 +189,20 @@
 </div>
 </nav>
 </div></header>
-<dialog id="reel" aria-label="Demonstration reels"><div class="row"><div class="toggle" id="films" role="group" aria-label="Select film"><button data-film="harder" aria-pressed="true">Harder tasks · 45s</button><button data-film="comparison" aria-pressed="false">Original reel · 60s</button></div><button id="closeReel" aria-label="Close short film">×</button></div><video id="film" src="assets/harder.mp4" playsinline muted controls preload="none" aria-label="Side-by-side highlights comparing Instant-RUA and baseline methods"></video><div class="row"><span>Both sides run at the same speed. Each clip starts at reset or controller start and runs through the first success.</span><a id="saveFilm" href="assets/harder.mp4" download="Instant-RUA-harder.mp4">Download MP4</a></div></dialog>
+<dialog id="reel" aria-label="Demonstration reels">
+<div class="row">
+<div class="toggle" id="films" role="group" aria-label="Select film">
+<button data-film="dojo" aria-pressed="true">RoboDojo · 27s</button>
+<button data-film="coin-closeup" aria-pressed="false">Coin close-up · 13s</button>
+<button data-film="dojo-full" aria-pressed="false">All four · 2m 48s</button>
+<button data-film="harder" aria-pressed="false">Harder tasks · 45s</button>
+<button data-film="comparison" aria-pressed="false">Original reel · 60s</button>
+</div>
+<button id="closeReel" aria-label="Close film">×</button>
+</div>
+<video id="film" playsinline muted controls preload="none" aria-describedby="filmNote"></video>
+<div class="row"><span id="filmNote"></span><a id="saveFilm" href="assets/dojo.mp4" download="Instant-RUA-dojo.mp4">Download MP4</a></div>
+</dialog>
 <main class="wrap">
 <section class="hero" aria-labelledby="title">
 <h1 id="title">From faster reasoning<br>to <em>less reasoning.<svg aria-hidden="true" viewBox="0 0 350 14" preserveAspectRatio="none"><path d="M3 10Q152 -3 346 7Q342 9 345 12Q169 5 4 14Z" fill="#ffca37"/></svg></em></h1>
@@ -199,7 +212,7 @@
 <section id="demos" aria-label="Synchronized robot demonstrations">
 <div class="cinema" id="cinema">
 <div class="viewer">
-<div class="racehead"><div class="task-head"><h2 id="task">Three blocks, two arms</h2><span id="context"></span></div><div class="score" id="score"></div></div>
+<div class="racehead"><div class="task-head"><h2 id="task">Line up three blocks</h2><span id="context"></span></div><div class="score" id="score"></div></div>
 <p id="goal" hidden></p>
 <div class="match" id="match"></div>
 <div class="transport">
@@ -223,7 +236,7 @@
 <details id="evidence">
 <summary>Run details and timing</summary>
 <div id="notes"></div>
-<p>The Harder tasks collection highlights multi-object placement, coordinated arm and base motions, and recovery after a partial attempt. These selected replays do not change the benchmark scores. In these trials, select any key frame to pause both runs at the same time.</p><p>Both sides use the same playback rate. First finish loops the opening through the first success. Full trial keeps playing until both runs end. A completed robot holds its final frame. The amber indicator marks a logged model request. <span id="timing"></span></p>
+<p>The Harder tasks collection includes tool use, counting, precision placement and recovery. These selected replays do not change the benchmark scores. In these trials, select any key frame to pause both runs at the same time.</p><p>Both sides use the same playback rate. First finish loops the opening through the first success. Full trial keeps playing until both runs end. A completed robot holds its final frame. The amber indicator marks a logged model request. <span id="timing"></span></p>
 <p id="provenance"></p>
 </details>
 </section>

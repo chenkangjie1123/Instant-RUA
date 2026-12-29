@@ -260,3 +260,25 @@ figure{margin:24px 0}.links,.institutes{gap:12px}.authors{font-size:17px}#team h
 [data-task="019"] img{aspect-ratio:1}
 @media(max-width:900px){[data-task="019"] img{aspect-ratio:auto}}
 @media(max-width:560px){.comparisons .variant{padding-left:0;margin-left:0}#collections button{padding:6px 11px}}
+
+#films,.studyLinks{flex-wrap:wrap}
+#closeReel{flex:none;align-self:flex-start}
+#saveFilm{white-space:nowrap}
+#filmNote{line-height:1.45;text-wrap:pretty}
+#reel .row{gap:14px}
+#reel video{max-height:65dvh;background:#101011}
+.studyLinks{display:flex;gap:8px 24px;color:var(--ink);font-size:15px;margin-top:14px}
+.studyLinks .rowlink:hover{color:var(--teal)}
+@media(max-width:730px){
+  #reel .row{gap:6px}
+  #reel .row:last-child{flex-direction:column;align-items:flex-start}
+  #filmNote{font-size:13px}
+  #films{flex:1}
+  #reel #films button{text-align:left}
+  .studyLinks{font-size:14px}
+}
+@media(max-width:480px){
+  #reel #films button{padding:6px 5px}
+  #reel .row:first-child{padding:8px 6px;gap:2px}
+  #closeReel{width:23px}
+}

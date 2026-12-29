@@ -21,6 +21,17 @@ The installer pins both LIBERO and LIBERO-PRO and downloads the simulation asset
 
 ## 2. Execute the bowl example
 
+Use the default EGL renderer for the GPU run.
+
+```bash
+python -m instant_rua.evaluate --mode direct --output outputs/bowl
+```
+
+The prepared policy runs in the real simulator. It stops at the first need for language assistance. No remote service is contacted. On the paper layout (`libero_goal_object_t1`, seed 23), the recorded controller selected the shortened top-down transfer and succeeded in 117 steps. A different renderer or physics version may change the outcome. This diagnostic mode has no recovery via Fast-RUA and should be excluded from comparisons.
+
+<details>
+<summary>Optional OSMesa renderer for hosts without NVIDIA EGL</summary>
+
 On a CPU-only Linux host with OSMesa installed and available to the simulator, change the generated simulator environment before execution.
 
 ```bash
@@ -29,11 +40,9 @@ sed -e 's/MUJOCO_GL=egl/MUJOCO_GL=osmesa/' -e 's/PYOPENGL_PLATFORM=egl/PYOPENGL_
 export RUA_HARNESS_LIBERO_ENV="$PWD/.venv/libero-cpu.sh"
 ```
 
-```bash
-python -m instant_rua.evaluate --mode direct --output outputs/bowl
-```
+Run the direct command above after exporting the new environment.
 
-The prepared policy runs in the real simulator. It stops at the first need for language assistance. No remote service is contacted. On the paper layout (`libero_goal_object_t1`, seed 23), the recorded controller selected the shortened top-down transfer and succeeded in 117 steps. A different renderer or physics version may change the outcome. This diagnostic mode has no recovery via Fast-RUA and should be excluded from comparisons.
+</details>
 
 ## 3. Start the services for full episodes
 
@@ -79,3 +88,15 @@ The online stream begins empty. It saves only its own successful, compilable tra
 - [placements.csv](placements.csv) contains the 64 prepared tasks and 24 ordered online streams. Each row supplies one task and its sequence of seeds. Use a separate output directory for each row. Do not reuse an online memory across tasks or repeated evaluations.
 
 The paper used greedy BF16 Fast-RUA-27B-RL, warmed CPU simulation and ZW810E accelerators. The CLI starts a simulator per episode and uses the selected service for both methods. Server startup, hardware, cache scope and episode ordering affect timing. For the reported comparisons with both decoding setups, use [the recorded results](../metrics/README.md).
+
+## GPU release check
+
+We ran the [released controller](https://github.com/chenkangjie1123/Instant-RUA/tree/2411d7728a0bc243f8bbc6deacd6ff29a7c92de7) and the unmodified Fast-RUA harness on two layouts of *Put the bowl on the stove* in LIBERO-PRO. Both received the same instruction, camera views and initial state, with no demonstration video. Each attempt had a budget of 300 robot steps, 60 model turns and 1,800 seconds.
+
+| Layout | Fast-RUA → Instant-RUA | Time (s) | Steps | LM calls | Speedup |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| 23 | Both solved | 159.01 → 24.40 | 130 → 117 | 6 → 0 | 6.52× |
+| 24 | Both solved | 165.59 → 31.67 | 115 → 111 | 6 → 0 | 5.23× |
+| Mean | 2/2 → 2/2 | 162.30 → 28.03 | 122.5 → 114 | 6 → 0 | **5.79×** |
+
+The two layouts ran concurrently on four shared NVIDIA L20C devices. Each pair used its own Fast-RUA-27B-RL and SAM3 services, NVIDIA EGL and the same greedy BF16 decoder. This check used Transformers 5.10.4 with SDPA and no prefix reuse. The setup above uses vLLM for serving. Instant-RUA ran first for both layouts. Elapsed time includes simulator startup, observations, control, logging and shutdown. It excludes service launch and warm-up. There were no failures. These two checks are separate from [the paper benchmarks](../metrics/README.md).

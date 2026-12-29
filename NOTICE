@@ -8,7 +8,8 @@ The simulation integration uses Fast-RUA (Copyright 2026 RobotEra Team,
 Apache License 2.0) as a separate dependency. Its language model, draft
 model, SAM3, simulators and original assets are not bundled.
 
-The example observation, illustrative rollout and contact descriptors
-were generated in LIBERO and LIBERO-PRO using the Fast-RUA harness.
+The example observation and contact descriptors were generated in LIBERO
+and LIBERO-PRO using the Fast-RUA harness. The README animation uses
+recorded simulations from RoboDojo (Isaac Sim) and LIBERO.
 See docs/LIBERO.md for the upstream versions. Third-party software, models
 and assets remain subject to their respective terms.

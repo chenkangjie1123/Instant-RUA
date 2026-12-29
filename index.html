@@ -4,8 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Instant-RUA: Less Reasoning through Skill and Program Reuse</title>
-<meta name="description" content="Watch Instant-RUA and Fast-RUA tackle the same robot tasks on a shared clock. Explore real simulation recordings, logged model calls and paired results.">
+<meta name="description" content="Instant-RUA reuses geometric skills and successful robot programs to reduce language model calls. Compare synchronized demos and task success with Fast-RUA.">
 <link rel="canonical" href="https://chenkangjie1123.github.io/Instant-RUA/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="related" href="https://chenkangjie1123.github.io/Instant-RUA/paper/" type="text/html" title="Paper, abstract and citation">
+<link rel="describedby" href="https://chenkangjie1123.github.io/Instant-RUA/paper/citation.bib" type="application/x-bibtex" title="BibTeX">
+<link rel="describedby" href="https://chenkangjie1123.github.io/Instant-RUA/paper/citation.ris" type="application/x-research-info-systems" title="RIS">
+<link rel="describedby" href="https://chenkangjie1123.github.io/Instant-RUA/paper/citation.json" type="application/vnd.citationstyles.csl+json" title="CSL JSON">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Instant-RUA: Less Reasoning through Skill and Program Reuse">
+<meta property="og:url" content="https://chenkangjie1123.github.io/Instant-RUA/">
+<meta property="og:description" content="Instant-RUA reuses geometric skills and successful robot programs to reduce language model calls. Compare synchronized demos and task success with Fast-RUA.">
+<meta property="og:image" content="https://chenkangjie1123.github.io/Instant-RUA/assets/method.png">
+<meta property="og:image:width" content="2200">
+<meta property="og:image:height" content="881">
+<meta property="og:image:alt" content="Instant-RUA adjusts a stored grasp to a new bowl position while keeping the release aligned with the stove.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Instant-RUA: Less Reasoning through Skill and Program Reuse">
+<meta name="twitter:description" content="Instant-RUA reuses geometric skills and successful robot programs to reduce language model calls. Compare synchronized demos and task success with Fast-RUA.">
+<meta name="twitter:image" content="https://chenkangjie1123.github.io/Instant-RUA/assets/method.png">
+<meta name="twitter:image:alt" content="Instant-RUA adjusts a stored grasp to a new bowl position while keeping the release aligned with the stove.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://chenkangjie1123.github.io/Instant-RUA/#webpage",
+      "url": "https://chenkangjie1123.github.io/Instant-RUA/",
+      "name": "Instant-RUA: Less Reasoning through Skill and Program Reuse",
+      "description": "Instant-RUA reuses geometric skills and successful robot programs to reduce language model calls. Compare synchronized demos and task success with Fast-RUA.",
+      "inLanguage": "en",
+      "mainEntity": {
+        "@id": "https://chenkangjie1123.github.io/Instant-RUA/#code"
+      },
+      "about": {
+        "@id": "https://chenkangjie1123.github.io/Instant-RUA/paper/#article"
+      },
+      "image": "https://chenkangjie1123.github.io/Instant-RUA/assets/method.png",
+      "relatedLink": "https://chenkangjie1123.github.io/Instant-RUA/paper/"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://chenkangjie1123.github.io/Instant-RUA/paper/#article",
+      "url": "https://chenkangjie1123.github.io/Instant-RUA/paper/",
+      "name": "Instant-RUA: Less Reasoning through Skill and Program Reuse",
+      "headline": "Instant-RUA: Less Reasoning through Skill and Program Reuse",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Kangjie Chen",
+          "givenName": "Kangjie",
+          "familyName": "Chen",
+          "url": "https://github.com/chenkangjie1123"
+        },
+        {
+          "@type": "Person",
+          "name": "Xiangyu Li",
+          "givenName": "Xiangyu",
+          "familyName": "Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Boyi Sun",
+          "givenName": "Boyi",
+          "familyName": "Sun",
+          "url": "https://scholar.google.com/citations?user=9YITMcoAAAAJ"
+        },
+        {
+          "@type": "Person",
+          "name": "Wenxuan Zeng",
+          "givenName": "Wenxuan",
+          "familyName": "Zeng"
+        },
+        {
+          "@type": "Person",
+          "name": "Choo Sin Wai",
+          "givenName": "Sin Wai",
+          "familyName": "Choo",
+          "url": "https://scholar.google.com/citations?user=XM2n3scAAAAJ&hl=en"
+        },
+        {
+          "@type": "Person",
+          "name": "Dake Zhong",
+          "givenName": "Dake",
+          "familyName": "Zhong"
+        },
+        {
+          "@type": "Person",
+          "name": "Puyi Wang",
+          "givenName": "Puyi",
+          "familyName": "Wang",
+          "url": "https://wangpuyi.github.io/"
+        },
+        {
+          "@type": "Person",
+          "name": "Jinlong Wang",
+          "givenName": "Jinlong",
+          "familyName": "Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Dongbin Zhang",
+          "givenName": "Dongbin",
+          "familyName": "Zhang",
+          "url": "https://eastbeanzhang.github.io/"
+        },
+        {
+          "@type": "Person",
+          "name": "Yu Zhang",
+          "givenName": "Yu",
+          "familyName": "Zhang",
+          "url": "https://scholar.google.com/citations?user=0IWcByIAAAAJ"
+        },
+        {
+          "@type": "Person",
+          "name": "Xianming Liu",
+          "givenName": "Xianming",
+          "familyName": "Liu",
+          "url": "https://scholar.google.com/citations?user=697UEEIAAAAJ&hl=en"
+        },
+        {
+          "@type": "Person",
+          "name": "Boyang Wang",
+          "givenName": "Boyang",
+          "familyName": "Wang",
+          "url": "https://bryceby.github.io/"
+        }
+      ],
+      "datePublished": "2026-12-29",
+      "inLanguage": "en",
+      "creativeWorkStatus": "Preprint",
+      "mainEntityOfPage": "https://chenkangjie1123.github.io/Instant-RUA/paper/",
+      "image": "https://chenkangjie1123.github.io/Instant-RUA/assets/method.png",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://chenkangjie1123.github.io/Instant-RUA/paper/instant-rua.pdf",
+        "encodingFormat": "application/pdf"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://chenkangjie1123.github.io/Instant-RUA/#code",
+      "name": "Instant-RUA",
+      "alternateName": [
+        "Instant RUA",
+        "InstantRUA"
+      ],
+      "url": "https://github.com/chenkangjie1123/Instant-RUA",
+      "codeRepository": "https://github.com/chenkangjie1123/Instant-RUA",
+      "programmingLanguage": "Python",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "citation": {
+        "@id": "https://chenkangjie1123.github.io/Instant-RUA/paper/#article"
+      }
+    }
+  ]
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="assets/bolt.svg">
 <link rel="preload" href="assets/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">

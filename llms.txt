@@ -1,0 +1,16 @@
+# Instant-RUA: Less Reasoning through Skill and Program Reuse
+
+> A robotics preprint by Kangjie Chen and colleagues on reusing skills and contact-aligned programs to reduce repeated language model calls in robot-use agents.
+
+## Paper
+
+- [Paper and citation](https://chenkangjie1123.github.io/Instant-RUA/paper/)
+- [Authors, abstract and evaluation scope](https://chenkangjie1123.github.io/Instant-RUA/paper/index.md)
+- [Full paper with appendix](https://chenkangjie1123.github.io/Instant-RUA/paper/instant-rua.pdf)
+- [BibTeX](https://chenkangjie1123.github.io/Instant-RUA/paper/citation.bib)
+
+## Project
+
+- [Demonstrations and paired comparisons](https://chenkangjie1123.github.io/Instant-RUA/)
+- [Code](https://github.com/chenkangjie1123/Instant-RUA)
+- [Evaluation records and reproduction instructions](https://github.com/chenkangjie1123/Instant-RUA/tree/main/metrics)

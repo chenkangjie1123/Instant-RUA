@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instant-RUA: Less Reasoning through Skill and Program Reuse</title>
+<meta name="description" content="Read the Instant-RUA preprint by Kangjie Chen and colleagues on contact-aligned program reuse for robot-use agents. Full text, results, code and citation files.">
+<link rel="canonical" href="https://chenkangjie1123.github.io/Instant-RUA/paper/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="citation_title" content="Instant-RUA: Less Reasoning through Skill and Program Reuse">
+<meta name="citation_author" content="Chen, Kangjie">
+<meta name="citation_author" content="Li, Xiangyu">
+<meta name="citation_author" content="Sun, Boyi">
+<meta name="citation_author" content="Zeng, Wenxuan">
+<meta name="citation_author" content="Choo, Sin Wai">
+<meta name="citation_author" content="Zhong, Dake">
+<meta name="citation_author" content="Wang, Puyi">
+<meta name="citation_author" content="Wang, Jinlong">
+<meta name="citation_author" content="Zhang, Dongbin">
+<meta name="citation_author" content="Zhang, Yu">
+<meta name="citation_author" content="Liu, Xianming">
+<meta name="citation_author" content="Wang, Boyang">
+<meta name="citation_publication_date" content="2026/12/29">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://chenkangjie1123.github.io/Instant-RUA/paper/">
+<meta name="citation_pdf_url" content="https://chenkangjie1123.github.io/Instant-RUA/paper/instant-rua.pdf">
+<link rel="alternate" href="https://chenkangjie1123.github.io/Instant-RUA/paper/index.md" type="text/markdown" title="Abstract and sources">
+<link rel="describedby" href="https://chenkangjie1123.github.io/Instant-RUA/paper/citation.bib" type="application/x-bibtex" title="BibTeX">
+<link rel="describedby" href="https://chenkangjie1123.github.io/Instant-RUA/paper/citation.ris" type="application/x-research-info-systems" title="RIS">
+<link rel="describedby" href="https://chenkangjie1123.github.io/Instant-RUA/paper/citation.json" type="application/vnd.citationstyles.csl+json" title="CSL JSON">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Instant-RUA: Less Reasoning through Skill and Program Reuse">
+<meta property="og:url" content="https://chenkangjie1123.github.io/Instant-RUA/paper/">
+<meta property="og:description" content="Read the Instant-RUA preprint by Kangjie Chen and colleagues on contact-aligned program reuse for robot-use agents. Full text, results, code and citation files.">
+<meta property="og:image" content="https://chenkangjie1123.github.io/Instant-RUA/assets/method.png">
+<meta property="og:image:width" content="2200">
+<meta property="og:image:height" content="881">
+<meta property="og:image:alt" content="Instant-RUA adjusts a stored grasp to a new bowl position while keeping the release aligned with the stove.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Instant-RUA: Less Reasoning through Skill and Program Reuse">
+<meta name="twitter:description" content="Read the Instant-RUA preprint by Kangjie Chen and colleagues on contact-aligned program reuse for robot-use agents. Full text, results, code and citation files.">
+<meta name="twitter:image" content="https://chenkangjie1123.github.io/Instant-RUA/assets/method.png">
+<meta name="twitter:image:alt" content="Instant-RUA adjusts a stored grasp to a new bowl position while keeping the release aligned with the stove.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://chenkangjie1123.github.io/Instant-RUA/paper/#webpage",
+      "url": "https://chenkangjie1123.github.io/Instant-RUA/paper/",
+      "name": "Instant-RUA: Less Reasoning through Skill and Program Reuse",
+      "description": "Read the Instant-RUA preprint by Kangjie Chen and colleagues on contact-aligned program reuse for robot-use agents. Full text, results, code and citation files.",
+      "inLanguage": "en",
+      "mainEntity": {
+        "@id": "https://chenkangjie1123.github.io/Instant-RUA/paper/#article"
+      },
+      "about": {
+        "@id": "https://chenkangjie1123.github.io/Instant-RUA/#code"
+      },
+      "image": "https://chenkangjie1123.github.io/Instant-RUA/assets/method.png",
+      "relatedLink": "https://chenkangjie1123.github.io/Instant-RUA/"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://chenkangjie1123.github.io/Instant-RUA/paper/#article",
+      "url": "https://chenkangjie1123.github.io/Instant-RUA/paper/",
+      "name": "Instant-RUA: Less Reasoning through Skill and Program Reuse",
+      "headline": "Instant-RUA: Less Reasoning through Skill and Program Reuse",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Kangjie Chen",
+          "givenName": "Kangjie",
+          "familyName": "Chen",
+          "url": "https://github.com/chenkangjie1123"
+        },
+        {
+          "@type": "Person",
+          "name": "Xiangyu Li",
+          "givenName": "Xiangyu",
+          "familyName": "Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Boyi Sun",
+          "givenName": "Boyi",
+          "familyName": "Sun",
+          "url": "https://scholar.google.com/citations?user=9YITMcoAAAAJ"
+        },
+        {
+          "@type": "Person",
+          "name": "Wenxuan Zeng",
+          "givenName": "Wenxuan",
+          "familyName": "Zeng"
+        },
+        {
+          "@type": "Person",
+          "name": "Choo Sin Wai",
+          "givenName": "Sin Wai",
+          "familyName": "Choo",
+          "url": "https://scholar.google.com/citations?user=XM2n3scAAAAJ&hl=en"
+        },
+        {
+          "@type": "Person",
+          "name": "Dake Zhong",
+          "givenName": "Dake",
+          "familyName": "Zhong"
+        },
+        {
+          "@type": "Person",
+          "name": "Puyi Wang",
+          "givenName": "Puyi",
+          "familyName": "Wang",
+          "url": "https://wangpuyi.github.io/"
+        },
+        {
+          "@type": "Person",
+          "name": "Jinlong Wang",
+          "givenName": "Jinlong",
+          "familyName": "Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Dongbin Zhang",
+          "givenName": "Dongbin",
+          "familyName": "Zhang",
+          "url": "https://eastbeanzhang.github.io/"
+        },
+        {
+          "@type": "Person",
+          "name": "Yu Zhang",
+          "givenName": "Yu",
+          "familyName": "Zhang",
+          "url": "https://scholar.google.com/citations?user=0IWcByIAAAAJ"
+        },
+        {
+          "@type": "Person",
+          "name": "Xianming Liu",
+          "givenName": "Xianming",
+          "familyName": "Liu",
+          "url": "https://scholar.google.com/citations?user=697UEEIAAAAJ&hl=en"
+        },
+        {
+          "@type": "Person",
+          "name": "Boyang Wang",
+          "givenName": "Boyang",
+          "familyName": "Wang",
+          "url": "https://bryceby.github.io/"
+        }
+      ],
+      "datePublished": "2026-12-29",
+      "inLanguage": "en",
+      "creativeWorkStatus": "Preprint",
+      "mainEntityOfPage": "https://chenkangjie1123.github.io/Instant-RUA/paper/",
+      "image": "https://chenkangjie1123.github.io/Instant-RUA/assets/method.png",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://chenkangjie1123.github.io/Instant-RUA/paper/instant-rua.pdf",
+        "encodingFormat": "application/pdf"
+      },
+      "abstract": "Robot-use agents (RUAs) reduce latency through speculative decoding or by overlapping inference with motion. Yet they may still plan the same task from scratch each time. Instant-RUA shifts the focus from faster reasoning to less reasoning. It reuses successful programs by aligning each contact independently and calls a language model when transfer or local repair fails. With a fixed library and geometric skills, it achieves 4.81×–19.02× speedups over Fast-RUA⋆ across six simulation suites (8.44× pooled) and raises success from 82.6% to 95.9%. On LIBERO, it delivers 2.70×–32.14× speedups over nine RUA baselines while maintaining task success comparable to the state of the art. In a separate test, the robot builds its library online. Including first visits, it achieves a 3.70× speedup over Fast-RUA⋆ with only a slight drop in success from 95.8% to 95.1%. Speedups use wall time on shared successes. We will release our code at https://github.com/chenkangjie1123/Instant-RUA."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://chenkangjie1123.github.io/Instant-RUA/#code",
+      "name": "Instant-RUA",
+      "alternateName": [
+        "Instant RUA",
+        "InstantRUA"
+      ],
+      "url": "https://github.com/chenkangjie1123/Instant-RUA",
+      "codeRepository": "https://github.com/chenkangjie1123/Instant-RUA",
+      "programmingLanguage": "Python",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "citation": {
+        "@id": "https://chenkangjie1123.github.io/Instant-RUA/paper/#article"
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="../assets/bolt.svg">
+<style>
+@font-face{font-family:Instrument;src:url(../assets/InstrumentSans.ttf) format("truetype");font-weight:400 700;font-display:swap}
+:root{--ink:#142139;--muted:#536175;--line:#dbe0e6;--teal:#00634f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.55 Instrument,Arial,sans-serif}
+main{max-width:54rem;width:90%;margin:0 auto 4rem}
+nav,.files{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1.15rem;font-size:.94rem;font-weight:600}
+nav{justify-content:space-between;border-bottom:1px solid var(--line);padding:1rem 0}
+nav span,.small,.institutes{font-size:.85rem;font-weight:450;color:var(--muted)}
+nav a,nav img{vertical-align:middle}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+nav a,.authors a{color:inherit;text-decoration:none}
+a:hover,nav a:focus,.authors a:focus{text-decoration:underline;color:var(--teal)}
+a:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+h1,h2{font-family:'Times New Roman',Times,serif;line-height:1.07;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.2vw,2.85rem);margin:1.4rem 0 .85rem}
+h2{font-size:1.6rem;margin:1.35rem 0 .5rem}
+p{margin:.55rem 0;text-wrap:pretty}
+#abstract span{white-space:nowrap}
+.authors{font-weight:550;font-size:1.04rem;line-height:1.6;text-wrap:pretty}
+.authors > *,.institutes > *{white-space:nowrap}
+sup{font-size:.64em;line-height:0}
+.institutes{display:flex;flex-wrap:wrap;gap:.2rem .95rem;margin:.35rem 0 .1rem}
+.small{margin:.1rem 0}
+.files{margin-top:1.15rem}
+.primary{background:var(--ink);color:white;padding:.36rem .85rem;border-radius:.4rem;text-decoration:none}
+.primary:hover{color:white}
+section{border-top:1px solid var(--line);margin-top:1.6rem}
+section p{color:var(--muted);font-size:.96rem;text-wrap:balance}
+pre{padding:1rem;background:#f5f6f8;border-radius:.5rem;white-space:pre-wrap;overflow-wrap:anywhere;font: .83rem/1.6 ui-monospace,monospace}
+@media(max-width:520px){body{font-size:16px}.authors{font-size:.96rem}.files{gap:.7rem 1rem}nav span{font-size:.78rem}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Project"><a href="../"><img src="../assets/bolt.svg" width="17" height="21" alt=""> Instant-RUA</a><span>Preprint · <time datetime="2026-12-29">29 December 2026</time></span></nav>
+<article>
+<h1>Instant-RUA: Less Reasoning through Skill and Program Reuse</h1>
+<p class="authors">
+<a href="https://github.com/chenkangjie1123" rel="noopener" target="_blank">Kangjie Chen<sup>1*</sup></a>,
+  <span>Xiangyu Li<sup>1*</sup></span>,
+  <a href="https://scholar.google.com/citations?user=9YITMcoAAAAJ" rel="noopener" target="_blank">Boyi Sun<sup>2</sup></a>,
+  <span>Wenxuan Zeng<sup>3</sup></span>,
+  <a href="https://scholar.google.com/citations?user=XM2n3scAAAAJ&amp;hl=en" rel="noopener" target="_blank">Choo Sin Wai<sup>3</sup></a>,
+  <span>Dake Zhong<sup>3</sup></span>,
+  <a href="https://wangpuyi.github.io/" rel="noopener" target="_blank">Puyi Wang<sup>4</sup></a>,
+  <span>Jinlong Wang<sup>5</sup></span>,
+  <a href="https://eastbeanzhang.github.io/" rel="noopener" target="_blank">Dongbin Zhang<sup>1</sup></a>,
+  <a href="https://scholar.google.com/citations?user=0IWcByIAAAAJ" rel="noopener" target="_blank">Yu Zhang<sup>1</sup></a>,
+  <a href="https://scholar.google.com/citations?user=697UEEIAAAAJ&amp;hl=en" rel="noopener" target="_blank">Xianming Liu<sup>1</sup></a>,
+  <a href="https://bryceby.github.io/" rel="noopener" target="_blank">Boyang Wang<sup>1†</sup></a>
+</p>
+<p class="institutes"><span>¹ XPENG</span><span>² UCAS</span><span>³ THU</span><span>⁴ CUHK</span><span>⁵ PKU</span></p>
+<p class="small">* Equal contribution     † Corresponding author</p>
+<h2>Abstract</h2>
+<p id="abstract">Robot-use agents (RUAs) reduce latency through speculative decoding or by overlapping inference with motion. Yet they may still plan the same task from scratch each time. <span>Instant-RUA</span> shifts the focus <em>from faster reasoning to less reasoning</em>. It reuses successful programs by aligning each contact independently and calls a language model when transfer or local repair fails. With a fixed library and geometric skills, it achieves <span>4.81×–19.02×</span> speedups over <span>Fast-RUA⋆</span> across six simulation suites (8.44× pooled) and raises success from 82.6% to 95.9%. On LIBERO, it delivers <span>2.70×–32.14×</span> speedups over nine RUA baselines while maintaining task success comparable to the state of the art. In a separate test, the robot builds its library online. Including first visits, it achieves a 3.70× speedup over <span>Fast-RUA⋆</span> with only a slight drop in success from 95.8% to 95.1%. Speedups use wall time on shared successes. We will release our code at <a href="https://github.com/chenkangjie1123/Instant-RUA">https://github.com/chenkangjie1123/Instant-RUA</a>.</p>
+<div class="files">
+<a class="primary" href="instant-rua.pdf">Read PDF · 4.95 MB</a>
+<a href="../assets/instant-rua.pdf">Original PDF</a>
+<a href="../#demos">Demos</a>
+<a href="https://github.com/chenkangjie1123/Instant-RUA">Code</a>
+<a href="#cite">Cite</a>
+</div>
+<section>
+<h2>How to read the speedups</h2>
+<p>Fast-RUA⋆ uses DFlash2 and within-episode prefix caching. Success counts every initial state. Speedup divides mean baseline wall time by mean Instant-RUA wall time on the same initial states where all compared methods succeeded.</p>
+<p>The prepared controller runs 8.44× faster than Fast-RUA⋆ on 301 shared successes across six suites. Success rises from 82.6% to 95.9% across all 368 initial states. Timing excludes offline preparation.</p>
+<p>The online controller starts with an empty library for each of 24 task variants in LIBERO and LIBERO-PRO. Including first visits and memory updates, it runs 3.70× faster than Fast-RUA⋆ on 137 shared successes. Success goes from 95.8% to 95.1% across all 144 initial states. The two settings use different task mixes.</p>
+<div class="files"><a href="../#results">Compare results</a><a href="https://github.com/chenkangjie1123/Instant-RUA/tree/main/metrics">Evaluation records</a></div>
+</section>
+<section id="cite">
+<h2>Cite this paper</h2>
+<div class="files"><a href="citation.bib" download>BibTeX</a><a href="citation.ris" download>RIS</a><a href="citation.json" download>CSL JSON</a><a href="index.md">Markdown</a></div>
+<pre><code>@misc{chen2026instantrua,
+  title  = {{Instant-RUA}: Less Reasoning through Skill and Program Reuse},
+  author = {Chen, Kangjie and Li, Xiangyu and Sun, Boyi and Zeng, Wenxuan and
+            Choo, Sin Wai and Zhong, Dake and Wang, Puyi and Wang, Jinlong and
+            Zhang, Dongbin and Zhang, Yu and Liu, Xianming and Wang, Boyang},
+  year   = {2026},
+  url    = {https://github.com/chenkangjie1123/Instant-RUA}
+}</code></pre>
+</section>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: "If you use Instant-RUA in your research, please cite the preprint below."
+type: software
+title: Instant-RUA
+authors:
+  - family-names: Chen
+    given-names: Kangjie
+  - family-names: Li
+    given-names: Xiangyu
+  - family-names: Sun
+    given-names: Boyi
+  - family-names: Zeng
+    given-names: Wenxuan
+  - family-names: Choo
+    given-names: Sin Wai
+  - family-names: Zhong
+    given-names: Dake
+  - family-names: Wang
+    given-names: Puyi
+  - family-names: Wang
+    given-names: Jinlong
+  - family-names: Zhang
+    given-names: Dongbin
+  - family-names: Zhang
+    given-names: Yu
+  - family-names: Liu
+    given-names: Xianming
+  - family-names: Wang
+    given-names: Boyang
+repository-code: https://github.com/chenkangjie1123/Instant-RUA
+url: https://chenkangjie1123.github.io/Instant-RUA/
+license: Apache-2.0
+date-released: "2026-12-29"
+preferred-citation:
+  type: generic
+  title: "Instant-RUA: Less Reasoning through Skill and Program Reuse"
+  authors:
+    - family-names: Chen
+      given-names: Kangjie
+    - family-names: Li
+      given-names: Xiangyu
+    - family-names: Sun
+      given-names: Boyi
+    - family-names: Zeng
+      given-names: Wenxuan
+    - family-names: Choo
+      given-names: Sin Wai
+    - family-names: Zhong
+      given-names: Dake
+    - family-names: Wang
+      given-names: Puyi
+    - family-names: Wang
+      given-names: Jinlong
+    - family-names: Zhang
+      given-names: Dongbin
+    - family-names: Zhang
+      given-names: Yu
+    - family-names: Liu
+      given-names: Xianming
+    - family-names: Wang
+      given-names: Boyang
+  year: 2026
+  url: https://chenkangjie1123.github.io/Instant-RUA/paper/

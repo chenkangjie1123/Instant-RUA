@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "instant-rua"
+version = "0.1.0"
+description = "Less reasoning through skill and program reuse in robot-use agents"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<2", "opencv-python-headless==4.11.0.86"]
+
+[project.urls]
+Repository = "https://github.com/chenkangjie1123/Instant-RUA"
+
+[tool.setuptools.packages.find]
+include = ["instant_rua*"]
+
+[tool.setuptools.package-data]
+"instant_rua.prepared" = ["data/*.npz", "data/*.json"]
+
+[tool.ruff]
+line-length = 100

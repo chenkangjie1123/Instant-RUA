@@ -1,0 +1,89 @@
+mode,task,seeds
+prepared,libero_10_object_t1,22 23 24
+prepared,libero_10_object_t5,22 23 24
+prepared,libero_10_object_t8,22 23 24
+prepared,libero_10_swap_t1,22 23 24
+prepared,libero_10_swap_t5,22 23 24
+prepared,libero_10_swap_t8,22 23 24
+prepared,libero_10_t0,22 23 24
+prepared,libero_10_t1,22 23 24
+prepared,libero_10_t2,22 23 24
+prepared,libero_10_t3,22 23 24
+prepared,libero_10_t4,22 23 24
+prepared,libero_10_t5,22 23 24
+prepared,libero_10_t6,22 23 24
+prepared,libero_10_t7,22 23 24
+prepared,libero_10_t8,22 23 24
+prepared,libero_10_t9,22 23 24
+prepared,libero_goal_object_t1,22 23 24
+prepared,libero_goal_object_t5,22 23 24
+prepared,libero_goal_object_t8,22 23 24
+prepared,libero_goal_swap_t1,22 23 24
+prepared,libero_goal_swap_t5,22 23 24
+prepared,libero_goal_swap_t8,22 23 24
+prepared,libero_goal_t0,22 23 24
+prepared,libero_goal_t1,22 23 24
+prepared,libero_goal_t2,22 23 24
+prepared,libero_goal_t3,22 23 24
+prepared,libero_goal_t4,22 23 24
+prepared,libero_goal_t5,22 23 24
+prepared,libero_goal_t6,22 23 24
+prepared,libero_goal_t7,22 23 24
+prepared,libero_goal_t8,22 23 24
+prepared,libero_goal_t9,22 23 24
+prepared,libero_object_object_t1,22 23 24
+prepared,libero_object_object_t5,22 23 24
+prepared,libero_object_object_t8,22 23 24
+prepared,libero_object_swap_t1,22 23 24
+prepared,libero_object_swap_t5,22 23 24
+prepared,libero_object_swap_t8,22 23 24
+prepared,libero_object_t0,22 23 24
+prepared,libero_object_t1,22 23 24
+prepared,libero_object_t2,22 23 24
+prepared,libero_object_t3,22 23 24
+prepared,libero_object_t4,22 23 24
+prepared,libero_object_t5,22 23 24
+prepared,libero_object_t6,22 23 24
+prepared,libero_object_t7,22 23 24
+prepared,libero_object_t8,22 23 24
+prepared,libero_object_t9,22 23 24
+prepared,libero_spatial_object_t1,22 23 24
+prepared,libero_spatial_object_t5,22 23 24
+prepared,libero_spatial_object_t8,22 23 24
+prepared,libero_spatial_swap_t1,22 23 24
+prepared,libero_spatial_swap_t5,22 23 24
+prepared,libero_spatial_swap_t8,22 23 24
+prepared,libero_spatial_t0,22 23 24
+prepared,libero_spatial_t1,22 23 24
+prepared,libero_spatial_t2,22 23 24
+prepared,libero_spatial_t3,22 23 24
+prepared,libero_spatial_t4,22 23 24
+prepared,libero_spatial_t5,22 23 24
+prepared,libero_spatial_t6,22 23 24
+prepared,libero_spatial_t7,22 23 24
+prepared,libero_spatial_t8,22 23 24
+prepared,libero_spatial_t9,22 23 24
+online,libero_goal_object_t1,43 41 38 42 40 39
+online,libero_goal_object_t5,43 42 41 40 38 39
+online,libero_goal_object_t8,38 42 39 41 43 40
+online,libero_goal_swap_t1,38 40 39 43 42 41
+online,libero_goal_swap_t5,43 39 38 40 41 42
+online,libero_goal_swap_t8,41 42 40 38 43 39
+online,libero_goal_t0,7 5 4 6 3 8
+online,libero_goal_t9,7 3 8 6 5 4
+online,libero_object_object_t1,40 42 43 39 38 41
+online,libero_object_object_t5,39 42 40 41 38 43
+online,libero_object_object_t8,42 38 40 43 41 39
+online,libero_object_swap_t1,40 41 43 39 38 42
+online,libero_object_swap_t5,38 41 40 42 39 43
+online,libero_object_swap_t8,43 40 38 39 41 42
+online,libero_object_t1,4 6 7 8 3 5
+online,libero_object_t5,5 3 7 6 4 8
+online,libero_spatial_object_t1,39 43 41 40 42 38
+online,libero_spatial_object_t5,43 42 40 39 41 38
+online,libero_spatial_object_t8,42 39 38 40 43 41
+online,libero_spatial_swap_t1,40 43 41 42 39 38
+online,libero_spatial_swap_t5,41 38 42 43 39 40
+online,libero_spatial_swap_t8,40 43 41 42 39 38
+online,libero_spatial_t2,8 4 3 5 7 6
+online,libero_spatial_t7,6 7 5 4 8 3

@@ -199,10 +199,9 @@ function controlRoute(){
 function describe(){
   const a=demo.runs.burst,b=demo.runs[baseline],both=a.ok&&b.ok,win=b.time>a.time;
   const label=names[baseline];
-  el('goal').hidden=!demo.goal;el('goal').textContent=demo.goal||'';
   const missing=!a.ok&&!b.ok;
   el('mode').options[0].textContent=missing?'First stop':'First finish';
-  el('goto').textContent=missing?'See first stop':'See first finish';
+  el('goto').textContent=missing?'First stop':'First finish';
   const marks=el('moments');
   marks.dataset.task=demo.id;
   marks.hidden=!demo.cues?.length;
@@ -216,27 +215,23 @@ function describe(){
     marks.append(btn);
   }
   el('task').textContent=demo.title;el('task').title=demo.task;el('match').setAttribute('aria-label',demo.task);
-  el('context').textContent=demo.suite+(demo.fresh?' · New trial':demo.dojo?' · Pilot':'');
+  el('context').textContent=demo.suite+(demo.fresh?' · Supplement':demo.dojo?' · Pilot':'');
   el('timing').textContent=demo.supplement?'We verified the initial robot state and all three camera views. Each action has a recorded timestamp. These selected trials use task-specific RGB skills and stay separate from the paper results.':demo.fresh?'We logged a timestamp after each action. The new runs shared a GPU with other workloads and are excluded from the paper results. The initial joint states and three camera views passed the alignment checks.':'Frames within each motion follow estimated step times from the execution log.';
   el('score').innerHTML=both?`<span>${demo.dojo?'Control':'Wall time'} · ${sec(a.time)} vs. ${sec(b.time)}</span><b>${win?mult(b.time/a.time)+' faster':num((a.time/b.time-1)*100,1)+'% slower'}</b>`:missing?'<b>Both failed</b>':'<b>Success vs. failure</b>';
   if(demo.supplement&&!both)el('score').innerHTML='<b>'+a.calls+' vs. '+b.calls+' calls</b>';
-  const other=snapshot(b,a.time),during=other.state==='think'? `was on model call ${other.calls}`:`had made ${other.calls} model calls`;
+  const other=snapshot(b,a.time);
   let text;
-  if(missing)text=`<b>Neither controller completed the task.</b> Instant-RUA stopped after ${a.steps} steps and ${label} after ${b.steps}. This pair has no speedup score.`;
-  else if(!both&&demo.supplement){
-    const moment=other.step?'had taken '+other.step+' steps':'had yet to move';
-    text='<b>At '+sec(a.time)+', Instant-RUA was done.</b> '+label+' '+moment+' and was on model call '+other.calls+'. It ended without success at '+sec(b.time)+'.';
-  }
-  else if(!both)text=`<b>Instant-RUA solved the task in ${a.steps} steps.</b> ${label} ended without success after ${b.steps} steps. This pair has no speedup score.`;
-  else if(!win)text=`<b>${label} finished first.</b> Instant-RUA took ${sec(a.time-b.time)} longer on this layout.`;
-  else if(!other.step)text=`<b>Instant-RUA finished before ${label} moved.</b> At ${sec(a.time)}, ${label} ${during} and had taken zero steps.`;
-  else text=`<b>Instant-RUA finished ${sec(b.time-a.time)} earlier.</b> At ${sec(a.time)}, ${label} had taken ${other.step} of ${b.steps} steps${other.state==='think'?' and was on model call '+other.calls:''}.`;
+  if(missing)text='Neither controller finished. No speedup is reported.';
+  else if(!a.ok)text=`Only ${label} finished this task.`;
+  else if(both&&!win)text=`${label} finished ${sec(a.time-b.time)} earlier.`;
+  else if(!other.step)text=`<b>Instant-RUA finished</b> before ${label} moved.`;
+  else text=`When <b>Instant-RUA finished</b>, ${label} had taken ${other.step} of ${b.steps} steps.`;
   el('fact').innerHTML=text;el('move').hidden=!b.steps;
   const cols=['Controller','Outcome',demo.dojo?'Control':'Wall time',...(demo.dojo?['With reset & recording']:[]),'Model requests','Steps','Calls'];
   const rows=['burst',baseline].map(m=>{
     const r=demo.runs[m];return [m==='burst',names[m],r.ok?'Success':'Failed',sec(r.time),...(demo.dojo?[sec(r.total)]:[]),sec(r.request),r.steps,r.calls];
   });
-  el('notes').innerHTML=`<p><b>${demo.suite} · ${demo.info} · ${demo.budget}-step budget</b></p><p>“${demo.task}”</p><p>${controlRoute()}</p>${buildRows(cols,rows)}${tracks()}`;
+  el('notes').innerHTML=`<p><b>${demo.suite} · ${demo.info} · ${demo.budget}-step budget</b></p><p>“${demo.task}”</p>${demo.goal?'<p>'+demo.goal+'</p>':''}<p>${controlRoute()}</p>${buildRows(cols,rows)}${tracks()}`;
   const why=demo.dojo?`${demo.fresh?'Additional RoboDojo trial':'RoboDojo pilot'} on an NVIDIA L20C. The shared clock starts after reset and includes perception, inference and execution. ${both?'Including reset and recording, the baseline-to-Instant time ratio is '+mult(b.total/a.total)+'. ':''}Both agents see the same layout. The renderer introduces small pixel differences.`:
     demo.suite==='RoboCasa365'?'RoboCasa365 extension on an NVIDIA L20C. Wall time includes opening the environment. This replay uses the right camera and verifies the recorded actions against the same starting images and environment success.':
     `Unpaced simulation on ZW810E hardware. The clock follows the measured episode wall time, including model waits. The video replays each recorded action in the simulator. Initial camera images, recorded actions and steps to success were checked. Replaying on another CPU can introduce small numerical differences.${['rehearse','datumrl'].includes(baseline)?' This comparison uses the published 4B baseline configuration against the 27B-backed Instant-RUA.':''}`;
@@ -254,23 +249,23 @@ function loadDemo(id,m,autoplay=true){
   if(demo.fresh){
     const a=demo.runs.burst,b=demo.runs.native;
     const note=a.ok&&b.ok?' · '+mult(b.total/a.total)+' including reset and recording':' · Outcome comparison only';
-    el('methods').textContent='RoboDojo · Additional trial'+note;
+    el('methods').textContent='Additional trial'+note;
   }
   document.querySelectorAll('.item').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.task===demo.id)));
   if(demo.supplement){
     el('methods').textContent=demo.id==='coin'?'Model from step 0 · Includes decoding and cache gains':
-      demo.id==='realign'?'RGB skill · Model took over after 71 steps':'RGB skill · No model calls by Instant-RUA';
+      demo.id==='realign'?'RGB skill · Model took over after 71 steps':'Task-specific RGB skill';
     if(demo.id==='coin'||demo.id==='buttons'){
       const shortcut=document.createElement('button');
       shortcut.className='variant';
-      shortcut.textContent=demo.id==='coin'?'Watch the wrist view · Development run':'Watch both zero-call runs';
+      shortcut.textContent=demo.id==='coin'?'Wrist view · Development run':'Watch both zero-call runs';
       shortcut.onclick=()=>openFilm(demo.id==='coin'?'coin-closeup':'dojo');
       el('methods').append(shortcut);
     }
   }
   const variants={
-    'ruler':['realign','See a second layout with recovery'],
-    'realign':['ruler','See the zero-call layout'],
+    'ruler':['realign','Layout with recovery'],
+    'realign':['ruler','Zero-call layout'],
     '007':['p007','Try the object change'],'p007':['007','See the original objects'],
     'n000':['n010','See the failed layout'],'n010':['n000','See the successful layout'],
     'k009':['k039','See model recovery'],'k039':['k009','See a direct press'],
@@ -314,7 +309,7 @@ function populate(){
   for(const label of new Set(list.map(d=>d.suite)))el('filter').add(new Option(label,label));
   el('filter').value=list.some(d=>d.suite===suite)?suite:'';
   el('choices').innerHTML=list.filter(d=>!el('filter').value||d.suite===el('filter').value).map(d=>
-    `<button class="item" aria-pressed="${demo?.id===d.id}" data-task="${d.id}"><img src="${previews[`media/${d.id}/thumb.webp`]}" loading="lazy" alt=""><span><strong>${d.title}</strong><small>${d.suite} · ${d.runs.burst.ok?d.runs.burst.steps+' steps':'Both failed'}</small></span></button>`).join('');
+    `<button class="item" aria-pressed="${demo?.id===d.id}" data-task="${d.id}"><img src="${previews[`media/${d.id}/thumb.webp`]}" loading="lazy" alt=""><span><strong>${d.title}</strong><small>${d.suite}${d.runs.burst.ok?'':' · Both failed'}</small></span></button>`).join('');
   el('choices').scrollTop=0;el('choices').scrollLeft=0;
 }
 function switchCollection(hard){
@@ -341,7 +336,7 @@ el('mode').onchange=()=>{if(el('mode').value==='lead'){time=0;setRate(demo.speed
 el('rate').onchange=e=>{setRate(parseFloat(e.target.selectedOptions[0].textContent));play(true)};
 el('goto').onclick=()=>{jump(first());focusDemo()};
 function focusDemo(){
-  if(el('match').getBoundingClientRect().top<0 || document.querySelector('.transport').getBoundingClientRect().bottom>innerHeight)el('cinema').scrollIntoView({block:'start'});
+  if(el('match').getBoundingClientRect().top<document.querySelector('header').offsetHeight || document.querySelector('.transport').getBoundingClientRect().bottom>innerHeight)el('cinema').scrollIntoView({block:'start'});
 }
 el('move').onclick=()=>{
   el('mode').value='full';
@@ -431,5 +426,42 @@ function alignChoice(){
   const active=el('choices').querySelector('[aria-pressed=true]');
   if(active){const a=active.getBoundingClientRect(),b=el('choices').getBoundingClientRect();el('choices').scrollTop=a.top-b.top;el('choices').scrollLeft=a.left-b.left}
 }
+// Keep the current section visible in the left index as the user scrolls.
+const sectionNav=el('sectionNav'),navToggle=el('navToggle');
+const sections=Array.from(sectionNav.querySelectorAll('.sections a'),link=>({
+  link, target:document.querySelector(link.hash)
+}));
+function markSection(){
+  const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+  const top=document.querySelector('header').offsetHeight;
+  const cutoff=top+innerHeight*.25;
+  // On tall screens Team and Citation can share the last scroll position.
+  const selected=atEnd&&sections.find(s=>s.link.hash===location.hash&&s.target.getBoundingClientRect().top>=top-1);
+  const current=selected||(atEnd?sections.at(-1):sections.filter(s=>s.target.getBoundingClientRect().top<=cutoff).pop()||sections[0]);
+  if(current.link.hasAttribute('aria-current'))return;
+  for(const {link} of sections)link.removeAttribute('aria-current');
+  current.link.setAttribute('aria-current','location');
+}
+function menu(open){
+  navToggle.setAttribute('aria-expanded',String(open));
+}
+navToggle.onclick=()=>menu(navToggle.getAttribute('aria-expanded')!=='true');
+sectionNav.addEventListener('click',event=>{
+  if(event.target.closest('a,button'))menu(false);
+});
+function dismissNav(event){
+  if(navToggle.getAttribute('aria-expanded')==='true'&&!event.target.closest('#navToggle,#sectionNav'))menu(false);
+}
+document.addEventListener('click',dismissNav);
+document.addEventListener('focusin',dismissNav);
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&navToggle.getAttribute('aria-expanded')==='true'){
+    menu(false);navToggle.focus();
+  }
+});
+window.addEventListener('scroll',markSection,{passive:true});
+window.addEventListener('resize',markSection);
+window.addEventListener('hashchange',markSection);
+new ResizeObserver(markSection).observe(document.querySelector('main'));
 selectFromAddress();
 requestAnimationFrame(tick);

@@ -165,9 +165,9 @@
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/bolt.svg">
 <link rel="preload" href="assets/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=cite1">
-<script defer src="sheets.js"></script><script defer src="data.js"></script><script defer src="robodojo.js?v=1"></script><script defer src="app.js?v=cite1"></script>
-<script defer src="results.js?v=dojo1"></script></head>
+<link rel="stylesheet" href="style.css?v=space1">
+<script defer src="sheets.js"></script><script defer src="data.js"></script><script defer src="robodojo.js?v=1"></script><script defer src="app.js?v=space1"></script>
+<script defer src="results.js?v=space1"></script></head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zm0 0v6h5M8 12h8m-8 4h6"/></symbol>
@@ -179,18 +179,29 @@
 <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 <symbol id="i-volume" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
 </svg>
-<header><div class="wrap bar">
+<header>
+<div class="frame bar">
+<div class="identity">
 <a class="wordmark" href="#top" aria-label="Instant-RUA home"><img src="assets/bolt.svg" alt=""><span>Instant-<b>RUA</b></span></a>
-<nav aria-label="Project">
-<button class="reel" id="openReel" aria-label="Watch the 27-second RoboDojo reel"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="reel-label">Watch <span>27s </span>reel</span></button>
-<a href="#demos">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#team">Team</a><a href="#citation">Citation</a>
-<div class="resources">
-<a class="arxiv" href="https://arxiv.org/abs/2612.46283" target="_blank" rel="noopener" aria-label="Instant-RUA on arXiv">arXiv</a>
-<a class="paper" href="https://arxiv.org/pdf/2612.46283" target="_blank" rel="noopener" aria-label="Read the paper on arXiv (PDF)"><svg aria-hidden="true"><use href="#i-pdf"/></svg>PDF</a>
-<a class="code" href="https://github.com/chenkangjie1123/Instant-RUA" target="_blank" rel="noopener" aria-label="GitHub Code for Instant-RUA"><svg aria-hidden="true"><use href="#i-code"/></svg><span><span>GitHub </span>Code</span></a>
+<button id="navToggle" type="button" aria-label="Page navigation" aria-expanded="false" aria-controls="sectionNav"><svg aria-hidden="true"><use href="#i-volume"/></svg></button>
+<nav id="sectionNav" aria-label="On this page">
+<div class="sections">
+<a href="#demos" aria-current="location">Demos</a>
+<a href="#method">Method</a>
+<a href="#results">Results</a>
+<a href="#team">Team</a>
+<a href="#citation">Citation</a>
 </div>
+<button id="openReel" type="button" aria-label="Watch the 27-second RoboDojo reel"><svg aria-hidden="true"><use href="#i-play"/></svg>27s reel</button>
+<a class="paper" href="https://arxiv.org/pdf/2612.46283" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pdf"/></svg>Paper PDF</a>
 </nav>
-</div></header>
+</div>
+<nav class="resources" aria-label="Project links">
+<a class="arxiv" href="https://arxiv.org/abs/2612.46283" target="_blank" rel="noopener" aria-label="Instant-RUA on arXiv">arXiv<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a class="code" href="https://github.com/chenkangjie1123/Instant-RUA" target="_blank" rel="noopener" aria-label="GitHub Code for Instant-RUA"><svg aria-hidden="true"><use href="#i-code"/></svg>GitHub Code</a>
+</nav>
+</div>
+</header>
 <dialog id="reel" aria-label="Demonstration reels">
 <div class="row">
 <div class="toggle" id="films" role="group" aria-label="Select film">
@@ -205,17 +216,17 @@
 <video id="film" playsinline muted controls preload="none" aria-describedby="filmNote"></video>
 <div class="row"><span id="filmNote"></span><a id="saveFilm" href="assets/dojo.mp4" download="Instant-RUA-dojo.mp4">Download MP4</a></div>
 </dialog>
-<main class="wrap">
+<div class="frame">
+<main>
 <section class="hero" aria-labelledby="title">
 <h1 id="title">From faster reasoning<br>to <em>less reasoning.<svg aria-hidden="true" viewBox="0 0 350 14" preserveAspectRatio="none"><path d="M3 10Q152 -3 346 7Q342 9 345 12Q169 5 4 14Z" fill="#ffca37"/></svg></em></h1>
-<div class="lede"><p>Instant-RUA adapts past programs and geometric skills to new scenes. On familiar tasks, it can finish before Fast-RUA makes its first move.</p>
-<a href="#results"><strong>8.44× faster</strong> across six suites vs. Fast-RUA<sup>★</sup> <svg><use href="#i-right"/></svg></a></div>
+<div class="lede"><p>Instant-RUA reuses robot skills and programs to reduce model calls.</p>
+<a href="#results"><strong>8.44× faster</strong> than Fast-RUA<sup>★</sup> across six suites <svg><use href="#i-right"/></svg></a></div>
 </section>
 <section id="demos" aria-label="Synchronized robot demonstrations">
 <div class="cinema" id="cinema">
 <div class="viewer">
 <div class="racehead"><div class="task-head"><h2 id="task">Line up three blocks</h2><span id="context"></span></div><div class="score" id="score"></div></div>
-<p id="goal" hidden></p>
 <div class="match" id="match"></div>
 <div class="transport">
 <button class="ic" id="play" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
@@ -234,26 +245,34 @@
 <div id="choices"></div>
 </aside>
 </div>
-<div class="insight"><span id="fact"></span><div class="shortcuts"><button id="goto" type="button">See first finish</button><button id="move" type="button">See baseline move</button></div></div>
+<div class="insight"><span id="fact"></span>
+<div class="shortcuts"><button id="goto" type="button">First finish</button><button id="move" type="button">Baseline’s first move</button></div></div>
 <details id="evidence">
 <summary>Run details and timing</summary>
 <div id="notes"></div>
-<p>The Harder tasks collection includes tool use, counting, precision placement and recovery. These selected replays do not change the benchmark scores. In these trials, select any key frame to pause both runs at the same time.</p><p>Both sides use the same playback rate. First finish loops the opening through the first success. Full trial keeps playing until both runs end. A completed robot holds its final frame. The amber indicator marks a logged model request. <span id="timing"></span></p>
+<p>These selected replays are separate from the benchmark scores. Both robots share a clock and playback speed. The loop stops at the first success unless you select Full trial. Amber marks a model request. <span id="timing"></span></p>
 <p id="provenance"></p>
 </details>
 </section>
 <section id="method" class="essay">
-<div class="opener"><h2>Reuse the plan.<br><em>Move the contacts.</em></h2><p>When a bowl moves and the stove stays put, the grasp must shift while the release stays where it was. Instant-RUA infers these contacts from past gripper commands and matches each one to the current scene. Nearby motions follow the corresponding contact.</p></div>
+<div class="opener">
+<h2>Reuse the plan.<br><em>Adjust each contact.</em></h2>
+<p>When the bowl moves and the stove stays put, the grasp shifts while the release stays fixed. If a local correction fails, the model takes over.</p>
+</div>
 <figure><a target="_blank" href="assets/method.png" aria-label="Open full-resolution method figure"><img loading="lazy" src="assets/method.png" width="2200" height="881" alt="A stored grasp follows a displaced bowl. The release stays aligned with the stove. A failed motion can return control to Fast-RUA star."></a></figure>
-<div class="prose"><div><h3>Act directly</h3><p>A prepared library offers past programs alongside hand-designed geometric skills. A selector can reject a poor match before the robot moves.</p></div><div><h3>Learn on the job</h3><p>Online reuse starts with an empty library. The robot saves successful commands for the next visit, without training the language model.</p></div><div><h3>Recover in place</h3><p>Motion and gripper feedback guide local repairs. If a repair fails, the model resumes from the current scene with the remaining action budget.</p></div></div>
 </section>
 <section id="results" class="essay">
-<div class="opener"><h2>Time saved,<br><em>task by task.</em></h2><p>Success counts every start. Timing compares the same initial states where all methods in a comparison succeeded. We divide mean baseline time by mean Instant-RUA time. A failed attempt with an early exit cannot improve that ratio.</p></div>
+<div class="opener">
+<h2>Results</h2>
+<p>Success rates include every trial. We compare mean times only when all agents succeed from the same starting state.</p>
+</div>
 <div class="tabs" id="study" role="group" aria-label="Evaluation"><button data-id="dflash" aria-pressed="true">Six suites</button><button data-id="field">Nine RUA baselines</button><button data-id="visits">Online reuse</button><button data-id="dojo">RoboDojo</button><button data-id="casa">RoboCasa365</button></div>
+<label class="choose" id="studyPicker"><select id="studySelect" aria-label="Evaluation"></select><svg aria-hidden="true"><use href="#i-volume"/></svg></label>
 <div id="resultsPanel"></div>
 </section>
 <section class="essay" id="team">
-<h2>Instant-RUA</h2><h3>Less Reasoning through Skill and Program Reuse</h3>
+<h2>Team</h2>
+<div class="credits">
 <p class="authors">
   <a href="https://github.com/chenkangjie1123" target="_blank" rel="noopener">Kangjie Chen<sup>1*</sup></a>,
   <span>Xiangyu Li<sup>1*</sup></span>,
@@ -270,10 +289,6 @@
 </p>
 <p class="institutes"><span>¹ XPENG</span><span>² UCAS</span><span>³ THU</span><span>⁴ CUHK</span><span>⁵ PKU</span></p>
 <p class="small">* Equal contribution &nbsp; &nbsp; † Corresponding author</p>
-<div class="links">
-<a href="https://arxiv.org/abs/2612.46283" target="_blank" rel="noopener">arXiv:2612.46283</a>
-<a href="https://arxiv.org/pdf/2612.46283" target="_blank" rel="noopener">Paper PDF</a>
-<a href="https://github.com/chenkangjie1123/Instant-RUA" target="_blank" rel="noopener">GitHub Code</a>
 </div>
 </section>
 <section id="citation" class="essay" aria-labelledby="citationTitle">
@@ -292,5 +307,5 @@
 }</code></pre>
 </section>
 </main>
-<footer class="wrap"><a href="#top">Back to top</a><span>Instant-RUA · Robotics research</span></footer>
+</div>
 </body></html>

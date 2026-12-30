@@ -165,8 +165,8 @@
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/bolt.svg">
 <link rel="preload" href="assets/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=space1">
-<script defer src="sheets.js"></script><script defer src="data.js"></script><script defer src="robodojo.js?v=1"></script><script defer src="app.js?v=space1"></script>
+<link rel="stylesheet" href="style.css?v=film1">
+<script defer src="sheets.js"></script><script defer src="data.js"></script><script defer src="robodojo.js?v=1"></script><script defer src="app.js?v=film1"></script>
 <script defer src="results.js?v=space1"></script></head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -186,7 +186,8 @@
 <button id="navToggle" type="button" aria-label="Page navigation" aria-expanded="false" aria-controls="sectionNav"><svg aria-hidden="true"><use href="#i-volume"/></svg></button>
 <nav id="sectionNav" aria-label="On this page">
 <div class="sections">
-<a href="#demos" aria-current="location">Demos</a>
+<a href="#overview" aria-current="location">Overview</a>
+<a href="#demos">Demos</a>
 <a href="#method">Method</a>
 <a href="#results">Results</a>
 <a href="#team">Team</a>
@@ -218,10 +219,20 @@
 </dialog>
 <div class="frame">
 <main>
-<section class="hero" aria-labelledby="title">
-<h1 id="title">From faster reasoning<br>to <em>less reasoning.<svg aria-hidden="true" viewBox="0 0 350 14" preserveAspectRatio="none"><path d="M3 10Q152 -3 346 7Q342 9 345 12Q169 5 4 14Z" fill="#ffca37"/></svg></em></h1>
-<div class="lede"><p>Instant-RUA reuses robot skills and programs to reduce model calls.</p>
-<a href="#results"><strong>8.44× faster</strong> than Fast-RUA<sup>★</sup> across six suites <svg><use href="#i-right"/></svg></a></div>
+<section id="overview" aria-labelledby="title">
+<h1 id="title">Instant-RUA · From faster reasoning to less reasoning.</h1>
+<div class="feature">
+<video id="overviewFilm" controls playsinline preload="none" width="1920" height="1080" poster="assets/instant-rua-cover.jpg" aria-labelledby="title" aria-describedby="filmSummary">
+<source src="assets/instant-rua-4k.mp4" type='video/mp4; codecs="avc1.640034, mp4a.40.2"' media="(min-width: 1100px) and (min-resolution: 1.5dppx), (min-width: 1921px)">
+<source src="assets/instant-rua-hd.mp4" type="video/mp4">
+<a href="assets/instant-rua-hd.mp4">Watch the Instant-RUA film</a>
+</video>
+<button id="startFilm" hidden type="button" aria-label="Play the Instant-RUA film, 45 seconds" aria-controls="overviewFilm">
+<svg aria-hidden="true"><use href="#i-play"/></svg><span>0:45</span>
+</button>
+</div>
+<div class="lede"><p id="filmSummary">Instant-RUA reuses robot skills and programs to reduce model calls.</p>
+<a href="#results" aria-label="View results. 8.44 times faster than Fast-RUA star across six suites."><span class="resultsLabel">View results</span><span class="resultsMobile">8.44× faster than Fast-RUA<sup>★</sup> across six suites</span> <svg aria-hidden="true"><use href="#i-right"/></svg></a></div>
 </section>
 <section id="demos" aria-label="Synchronized robot demonstrations">
 <div class="cinema" id="cinema">

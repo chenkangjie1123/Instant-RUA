@@ -7,6 +7,25 @@ const cap=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
 const byID=id=>demos.find(d=>d.id===id);
 const compactClock=matchMedia('(max-width: 375px)');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const overviewFilm=el('overviewFilm'),startFilm=el('startFilm');
+// Start with native controls if JavaScript is unavailable.
+overviewFilm.controls=false;
+startFilm.hidden=false;
+startFilm.onclick=()=>{
+  startFilm.hidden=true;
+  overviewFilm.controls=true;
+  overviewFilm.focus({preventScroll:true});
+  overviewFilm.play().catch(()=>{ /* The native play button remains available. */ });
+};
+let resumeDemo=false;
+overviewFilm.addEventListener('play',()=>{
+  resumeDemo=playing;
+  if(playing)play(false);
+});
+overviewFilm.addEventListener('pause',()=>{
+  if(resumeDemo&&!el('reel').open&&overviewFilm.paused)play(true);
+  resumeDemo=false;
+});
 let demo, baseline='native', panes=[],time=0,playing=false,until=0,prev=0,rate=4,version=0;
 let hardOnly=true;
 const images=new Map();
@@ -16,6 +35,9 @@ let album=new Map(),onScreen=true;
 const chunks=new Map();
 if('IntersectionObserver' in window){
   new IntersectionObserver(entries=>{onScreen=entries[0].isIntersecting;prev=performance.now()}).observe(el('match'));
+  new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting&&document.pictureInPictureElement!==overviewFilm&&!document.fullscreenElement)overviewFilm.pause();
+  }).observe(overviewFilm);
 }
 function clearAlbum(){
   for(const url of album.values())if(url.startsWith('blob:'))URL.revokeObjectURL(url);
@@ -158,6 +180,7 @@ function tick(t){
   requestAnimationFrame(tick);
 }
 function play(b){
+  if(b&&!overviewFilm.paused){resumeDemo=false;overviewFilm.pause()}
   if(b&&time>=lengthS())time=0;
   playing=b;until=0;prev=performance.now();
   const p=el('play'),action=b?'Pause':'Play';
@@ -296,7 +319,11 @@ function loadDemo(id,m,autoplay=true){
     if(v===version)await img.decode();
   });
   play(false);
-  Promise.all(start).then(()=>{if(v===version&&time===0&&!el('reel').open){draw();play(autoplay)}}).catch(()=>{if(v===version)el('fact').textContent='The recording could not be loaded. Check that the media folder is next to this page.'});
+  Promise.all(start).then(()=>{
+    if(v!==version||time!==0||el('reel').open)return;
+    if(overviewFilm.paused)play(autoplay);
+    else {draw();resumeDemo=autoplay}
+  }).catch(()=>{if(v===version)el('fact').textContent='The recording could not be loaded. Check that the media folder is next to this page.'});
 }
 function populate(){
   const list=demos.filter(d=>!hardOnly||d.challenge);
@@ -371,7 +398,7 @@ function openFilm(f){
   const button=Array.from(el('films').children).find(b=>b.dataset.film===f);
   if(!button)return;
   if(!el('reel').open){
-    resume=playing;play(false);el('reel').showModal();
+    resume=playing||resumeDemo;overviewFilm.pause();play(false);el('reel').showModal();
   }
   for(const b of el('films').children)b.setAttribute('aria-pressed',String(b===button));
   const src='assets/'+f+'.mp4';

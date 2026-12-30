@@ -2,7 +2,7 @@
 
 Kangjie Chen, Xiangyu Li, Boyi Sun, Wenxuan Zeng, Choo Sin Wai, Dake Zhong, Puyi Wang, Jinlong Wang, Dongbin Zhang, Yu Zhang, Xianming Liu, Boyang Wang
 
-Preprint, 2026. [Paper and citation](https://chenkangjie1123.github.io/Instant-RUA/paper/) · [Full text](https://chenkangjie1123.github.io/Instant-RUA/paper/instant-rua.pdf) · [Code](https://github.com/chenkangjie1123/Instant-RUA)
+Preprint, 2026. [arXiv:2612.46283](https://arxiv.org/abs/2612.46283) · [Full text](https://arxiv.org/pdf/2612.46283) · [Code](https://github.com/chenkangjie1123/Instant-RUA)
 
 ## Abstract
 
@@ -20,6 +20,6 @@ The online controller starts with an empty library for each of 24 task variants 
 
 - [Synchronized demonstrations and results](https://chenkangjie1123.github.io/Instant-RUA/#results)
 - [Evaluation records and reproduction instructions](https://github.com/chenkangjie1123/Instant-RUA/tree/main/metrics)
-- [BibTeX](https://chenkangjie1123.github.io/Instant-RUA/paper/citation.bib)
+- [BibTeX](https://arxiv.org/bibtex/2612.46283)
 - [RIS](https://chenkangjie1123.github.io/Instant-RUA/paper/citation.ris)
 - [CSL JSON](https://chenkangjie1123.github.io/Instant-RUA/paper/citation.json)

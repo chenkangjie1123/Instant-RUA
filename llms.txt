@@ -4,10 +4,10 @@
 
 ## Paper
 
-- [Paper and citation](https://chenkangjie1123.github.io/Instant-RUA/paper/)
+- [arXiv:2612.46283](https://arxiv.org/abs/2612.46283)
 - [Authors, abstract and evaluation scope](https://chenkangjie1123.github.io/Instant-RUA/paper/index.md)
-- [Full paper with appendix](https://chenkangjie1123.github.io/Instant-RUA/paper/instant-rua.pdf)
-- [BibTeX](https://chenkangjie1123.github.io/Instant-RUA/paper/citation.bib)
+- [Full paper with appendix](https://arxiv.org/pdf/2612.46283)
+- [BibTeX](https://arxiv.org/bibtex/2612.46283)
 
 ## Project
 

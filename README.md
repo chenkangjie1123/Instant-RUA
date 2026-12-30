@@ -10,8 +10,9 @@
 <sub><strong>¹ XPENG &nbsp; ² UCAS &nbsp; ³ THU &nbsp; ⁴ CUHK &nbsp; ⁵ PKU</strong> &nbsp; · &nbsp; * Equal contribution &nbsp; † Corresponding author</sub>
 
 <a href="https://chenkangjie1123.github.io/Instant-RUA/"><img src="assets/project.svg" alt="Project Page" height="23"></a>
-<a href="https://chenkangjie1123.github.io/Instant-RUA/assets/instant-rua.pdf"><img src="assets/paper.svg" alt="Paper PDF" height="23"></a>
-<a href="https://chenkangjie1123.github.io/Instant-RUA/?demo=n021#demos"><img src="assets/demos.svg" alt="35 Demos" height="23"></a>
+<a href="https://arxiv.org/abs/2612.46283"><img src="assets/arxiv.svg" alt="arXiv 2612.46283" height="23"></a>
+<a href="https://arxiv.org/pdf/2612.46283"><img src="assets/paper.svg" alt="Paper PDF" height="23"></a>
+<a href="https://chenkangjie1123.github.io/Instant-RUA/#demos"><img src="assets/demos.svg" alt="39 Demos" height="23"></a>
 <a href="docs/LIBERO.md"><img src="assets/gpu.svg" alt="GPU Setup" height="23"></a>
 
 <a href="https://chenkangjie1123.github.io/Instant-RUA/?demo=n021#demos">
@@ -26,6 +27,12 @@
 </div>
 
 **From faster reasoning to less reasoning.** A robot that has already moved a bowl onto a stove knows the order of actions. When the bowl moves, Instant-RUA updates the grasp and keeps the release point on the stove. It checks each motion and hands control back to Fast-RUA if local repair fails.
+
+## News
+
+- 🎉 **Dec. 30, 2026** · **Instant-RUA is now on [arXiv](https://arxiv.org/abs/2612.46283)!** [Paper PDF](https://arxiv.org/pdf/2612.46283)
+- **Dec. 30, 2026** · Four new [RoboDojo comparisons](https://chenkangjie1123.github.io/Instant-RUA/?film=dojo-full) bring the [demo library](https://chenkangjie1123.github.io/Instant-RUA/#demos) to 39 synchronized replays.
+- **Dec. 29, 2026** · We released the [project page](https://chenkangjie1123.github.io/Instant-RUA/), [prepared and online controllers](#controllers), and [evaluation records](metrics/README.md).
 
 ## Quick start
 
@@ -131,7 +138,10 @@ Fast-RUA★ → Instant-RUA. Solved counts include every start. Time, calls and 
             Choo, Sin Wai and Zhong, Dake and Wang, Puyi and Wang, Jinlong and
             Zhang, Dongbin and Zhang, Yu and Liu, Xianming and Wang, Boyang},
   year   = {2026},
-  url    = {https://github.com/chenkangjie1123/Instant-RUA}
+  eprint = {2612.46283},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url    = {https://arxiv.org/abs/2612.46283}
 }
 ```
 

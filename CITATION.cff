@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use Instant-RUA in your research, please cite arXiv:2612.46283."
+message: "If you use Instant-RUA in your research, please cite arXiv:2612.46283. Official BibTeX is available at https://arxiv.org/bibtex/2612.46283."
 type: software
 title: Instant-RUA
 authors:
@@ -60,4 +60,8 @@ preferred-citation:
     - family-names: Wang
       given-names: Boyang
   year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2612.46283"
+      description: "arXiv preprint (cs.RO)"
   url: https://arxiv.org/abs/2612.46283

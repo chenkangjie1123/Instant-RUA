@@ -31,7 +31,6 @@
 ## News
 
 - 🎉 **Dec. 30, 2026** · **Instant-RUA is now on [arXiv](https://arxiv.org/abs/2612.46283)!** [Paper PDF](https://arxiv.org/pdf/2612.46283)
-- **Dec. 30, 2026** · Four new [RoboDojo comparisons](https://chenkangjie1123.github.io/Instant-RUA/?film=dojo-full) bring the [demo library](https://chenkangjie1123.github.io/Instant-RUA/#demos) to 39 synchronized replays.
 - **Dec. 29, 2026** · We released the [project page](https://chenkangjie1123.github.io/Instant-RUA/), [prepared and online controllers](#controllers), and [evaluation records](metrics/README.md).
 
 ## Quick start
@@ -131,17 +130,17 @@ Fast-RUA★ → Instant-RUA. Solved counts include every start. Time, calls and 
 
 ## Citation
 
+[Official BibTeX on arXiv](https://arxiv.org/bibtex/2612.46283)
+
 ```bibtex
-@misc{chen2026instantrua,
-  title  = {{Instant-RUA}: Less Reasoning through Skill and Program Reuse},
-  author = {Chen, Kangjie and Li, Xiangyu and Sun, Boyi and Zeng, Wenxuan and
-            Choo, Sin Wai and Zhong, Dake and Wang, Puyi and Wang, Jinlong and
-            Zhang, Dongbin and Zhang, Yu and Liu, Xianming and Wang, Boyang},
-  year   = {2026},
-  eprint = {2612.46283},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.RO},
-  url    = {https://arxiv.org/abs/2612.46283}
+@misc{chen2026instantruareasoningskillprogram,
+      title={Instant-RUA: Less Reasoning through Skill and Program Reuse},
+      author={Kangjie Chen and Xiangyu Li and Boyi Sun and Wenxuan Zeng and Choo Sin Wai and Dake Zhong and Puyi Wang and Jinlong Wang and Dongbin Zhang and Yu Zhang and Xianming Liu and Boyang Wang},
+      year={2026},
+      eprint={2612.46283},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.46283},
 }
 ```
 

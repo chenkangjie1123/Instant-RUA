@@ -15,7 +15,7 @@
 <a href="https://chenkangjie1123.github.io/Instant-RUA/#demos"><img src="assets/demos.svg" alt="39 Demos" height="23"></a>
 <a href="docs/LIBERO.md"><img src="assets/gpu.svg" alt="GPU Setup" height="23"></a>
 
-<a href="https://chenkangjie1123.github.io/Instant-RUA/?demo=n021#demos">
+<a href="https://chenkangjie1123.github.io/Instant-RUA/?demo=d02#demos">
   <picture>
     <source type="image/webp" srcset="assets/transfer.webp">
     <img src="assets/transfer.gif" width="100%" alt="Instant-RUA on the left and Fast-RUA on the right. The top row compares block stacking in RoboDojo. The bottom row compares two kitchen tasks in LIBERO.">

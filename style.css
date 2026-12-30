@@ -144,6 +144,14 @@ tr.top{background:#e6f6ef;font-weight:620}
 .institutes,.links{display:flex;gap:23px;flex-wrap:wrap;margin:18px 0 7px}
 .links{margin:27px 0 0}
 .links span{color:var(--soft)}
+#citation h2{font-size:clamp(32px,3.4vw,46px);margin:0}
+#citation pre{margin:22px 0 0;padding:clamp(14px,2vw,24px);background:var(--muted);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#bibtex{font:clamp(12px,1.12vw,14px)/1.7 var(--mono);color:var(--ink2)}
+#copyBib:not([hidden]){display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:14px;font-weight:600}
+#copyBib:hover{background:var(--muted)}
+#copyBib svg{width:16px;height:16px}
+@media(max-width:1150px){nav a[href="#citation"]{display:none}}
+@media(max-width:420px){#citation pre{padding:14px 10px}#bibtex{letter-spacing:-.02em}}
 footer{padding:20px 0 26px;color:var(--soft);font-size:14px}
 .cinema.big{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:3vh 4vw;overflow:auto}
 .cinema.big aside{display:none}

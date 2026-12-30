@@ -395,6 +395,26 @@ el('reel').onclose=()=>{
 el('closeReel').onclick=()=>el('reel').close();
 el('reel').onclick=e=>{if(e.target===el('reel'))el('reel').close()};
 el('evidence').ontoggle=()=>draw();
+
+const copyBib=el('copyBib');
+let copyTimer;
+copyBib.hidden=false;
+copyBib.onclick=async()=>{
+  const code=el('bibtex'),label=copyBib.querySelector('span');
+  try{
+    await navigator.clipboard.writeText(code.textContent);
+    label.textContent='Copied';
+  }catch{
+    const range=document.createRange();
+    range.selectNodeContents(code);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    label.textContent='Selected · Copy manually';
+  }
+  clearTimeout(copyTimer);
+  copyTimer=setTimeout(()=>{label.textContent='Copy BibTeX'},3000);
+};
 function selectFromAddress(){
   const params=new URLSearchParams(location.search);
   const chosen=byID(params.get('demo'));

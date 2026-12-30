@@ -30,7 +30,7 @@
 
 ## News
 
-- 🎉 **Dec. 30, 2026** · **Instant-RUA is now on [arXiv](https://arxiv.org/abs/2612.46283)!** [Paper PDF](https://arxiv.org/pdf/2612.46283)
+- 🎉 **Dec. 30, 2026** · **Instant-RUA is now on [arXiv](https://arxiv.org/abs/2612.46283)!**
 - **Dec. 29, 2026** · We released the [project page](https://chenkangjie1123.github.io/Instant-RUA/), [prepared and online controllers](#controllers), and [evaluation records](metrics/README.md).
 
 ## Quick start
@@ -129,8 +129,6 @@ Fast-RUA★ → Instant-RUA. Solved counts include every start. Time, calls and 
 - [Refit the selector](training/README.md) from 1,313 candidate executions and verify all 128 trees.
 
 ## Citation
-
-[Official BibTeX on arXiv](https://arxiv.org/bibtex/2612.46283)
 
 ```bibtex
 @misc{chen2026instantruareasoningskillprogram,

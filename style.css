@@ -32,7 +32,7 @@ header::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(2
 .wordmark span{transform:skew(-9deg);-webkit-text-stroke:.6px}
 .wordmark b{color:var(--brand)}
 #navToggle{display:none}
-#sectionNav{position:fixed;top:clamp(96px,32vh,340px);width:112px;color:var(--soft);font-size:14px;font-weight:500;line-height:1.2}
+#sectionNav{position:fixed;top:clamp(96px,32vh,340px);width:calc(var(--gutter) - 12px);color:var(--soft);font-size:14px;font-weight:500;line-height:1.2}
 #sectionNav a,#openReel{display:flex;align-items:center;gap:8px;height:38px}
 .sections{margin-bottom:24px;border-left:1px solid var(--border)}
 .sections a{padding-left:17px;position:relative}
@@ -49,7 +49,7 @@ header::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(2
   :root{--gutter:0px;--bar:66px}
   #navToggle{display:grid;place-items:center;width:36px;height:40px}
   #navToggle[aria-expanded=true] svg{transform:rotate(180deg)}
-  #sectionNav{display:none;top:calc(var(--bar) + 6px);max-height:calc(100dvh - var(--bar) - 20px);overflow:auto;border:1px solid var(--border);background:#fff;padding:16px 22px;border-radius:12px;box-shadow:0 14px 42px #14213916;width:205px;font-size:15px}
+  #sectionNav{display:none;top:calc(var(--bar) + 6px);max-height:calc(100dvh - var(--bar) - 20px);overflow:auto;border:1px solid var(--border);background:#fff;padding:16px 22px;border-radius:12px;box-shadow:0 14px 42px #14213916;width:220px;font-size:15px}
   #navToggle[aria-expanded=true]+#sectionNav{display:block}
   .sections{margin-bottom:14px}
   #sectionNav a,#openReel{height:43px}
@@ -173,6 +173,7 @@ tr.top{background:#e6f6ef;font-weight:620}
 #resultsPanel .fine,.small{font-size:14px;color:var(--soft)}
 #resultsPanel .studyNotes p{max-width:84ch;font-size:15px;color:var(--soft)}
 #team{align-items:start}
+@media(min-width:731px){#team h2{font-size:clamp(32px,3.9vw,58px)}}
 .credits{padding-top:4px}
 .authors{font-size:19px;max-width:920px;text-wrap:pretty}
 .authors a,.authors span{white-space:nowrap}

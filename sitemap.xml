@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://chenkangjie1123.github.io/Instant-RUA/</loc></url>
-  <url><loc>https://chenkangjie1123.github.io/Instant-RUA/paper/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://chenkangjie1123.github.io/Instant-RUA/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://chenkangjie1123.github.io/Instant-RUA/assets/instant-rua-cover.jpg</video:thumbnail_loc>
+      <video:title>Instant RUA: From faster reasoning to less reasoning</video:title>
+      <video:description>Synchronized robot manipulation trials compare Instant-RUA and Fast-RUA from the same starting scenes. The film shows when each robot finishes and reports the evaluation results.</video:description>
+      <video:content_loc>https://chenkangjie1123.github.io/Instant-RUA/assets/instant-rua-hd.mp4</video:content_loc>
+      <video:duration>45</video:duration>
+      <video:publication_date>2026-12-30T16:16:35+08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://chenkangjie1123.github.io/Instant-RUA/paper/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
 </urlset>

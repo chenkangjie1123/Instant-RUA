@@ -2,8 +2,12 @@
 
 > A robotics preprint by Kangjie Chen and colleagues on reusing skills and contact-aligned programs to reduce repeated language model calls in robot-use agents.
 
+Instant RUA and InstantRUA refer to the same project as Instant-RUA (arXiv:2612.46283).
+
 ## Paper
 
+- [Paper and citation formats](https://chenkangjie1123.github.io/Instant-RUA/paper/)
+- [Hugging Face Papers](https://huggingface.co/papers/2612.46283)
 - [arXiv:2612.46283](https://arxiv.org/abs/2612.46283)
 - [Authors, abstract and evaluation scope](https://chenkangjie1123.github.io/Instant-RUA/paper/index.md)
 - [Full paper with appendix](https://arxiv.org/pdf/2612.46283)
@@ -11,6 +15,6 @@
 
 ## Project
 
-- [Demonstrations and paired comparisons](https://chenkangjie1123.github.io/Instant-RUA/)
+- [Instant RUA demonstrations and paired comparisons](https://chenkangjie1123.github.io/Instant-RUA/)
 - [Code](https://github.com/chenkangjie1123/Instant-RUA)
 - [Evaluation records and reproduction instructions](https://github.com/chenkangjie1123/Instant-RUA/tree/main/metrics)

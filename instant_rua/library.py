@@ -36,12 +36,13 @@ def _program(events, total):
         k = e["kind"]
         if e.get("dry_run"):
             continue
-        if k == "robot_call_timing" and e["name"] == "wait":
-            # ArmHost records wait as a timed method without a separate event.
-            if not e["args"].isdigit() or not 1 <= int(e["args"]) <= 400:
+        if k == "prefix_wait" or (k == "robot_call_timing" and e["name"] == "wait"):
+            # Only language-agent calls pass through the kernel's timing log.
+            n = str(e["steps"]) if k == "prefix_wait" else e["args"]
+            if not n.isdigit() or not 1 <= int(n) <= 400:
                 return None
-            count += int(e["args"])
-            motion.append(["wait", int(e["args"])])
+            count += int(n)
+            motion.append(["wait", int(n)])
             continue
         if k not in ("goto", "gripper", "home", "arc", "push_arc"):
             continue

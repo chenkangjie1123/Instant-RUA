@@ -24,7 +24,16 @@ class Prepared(Episode):
 
         def dispatch(name, args, kwargs):
             self.robot_calls[name] = self.robot_calls.get(name, 0) + 1
-            return session.dispatch(name, args, kwargs)
+            if name != "wait":
+                return session.dispatch(name, args, kwargs)
+            # Prefix calls bypass the kernel's timing log. Stop can end a wait partway through.
+            before = session.step
+            try:
+                return session.dispatch(name, args, kwargs)
+            finally:
+                steps = session.step - before
+                if steps:
+                    self.rec.event({"kind": "prefix_wait", "steps": steps})
 
         try:
             self.propose(Robot(dispatch), note)

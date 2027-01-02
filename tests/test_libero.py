@@ -18,6 +18,7 @@ from rua_harness.runtime.llm import Gateway
 from rua_harness.vision.sam3_client import Sam3Client
 
 from instant_rua.controller import Online
+from instant_rua.library import _program
 from instant_rua.libero import check_pair, run
 
 
@@ -50,6 +51,31 @@ class SuccessfulEpisode(Episode):
 
 
 class LiberoTest(unittest.TestCase):
+    @patch.object(LiberoSession, "start_server", lambda *a: None)
+    @patch.object(Kernel, "start", lambda *a: None)
+    @patch.object(Sam3Client, "health", lambda self: {"ok": True})
+    def test_replayed_waits_survive_compilation(self):
+        def simulate(session, op, **kwargs):
+            if op != "wait":
+                return simulator(session, op, **kwargs)
+            steps = min(kwargs["n"], 5 - session.step)
+            done = session.step + steps == 5
+            session.status.update(step=session.step + steps, success=done, over=done)
+            return {"result": {"steps": steps}}
+
+        memory = Mock()
+        plan = {"motion": [["wait", 3], ["wait", 5]]}
+        memory.choose.return_value = ((plan, {}), {"route": "R", "parent": 0})
+        memory.add.return_value = True
+        with tempfile.TemporaryDirectory() as output, patch.object(LiberoSession, "call", simulate):
+            result = run(
+                "libero_object_t1", 4, output, controller=Online, memory=memory, episode_id=1
+            )
+        self.assertEqual((result["success"], result["steps"], result["calls"]), (True, 5, 0))
+        events = memory.add.call_args.args[2]
+        self.assertEqual(_program(events, 5), [["wait", 3], ["wait", 2]])
+        self.assertIsNone(_program(events, 8))
+
     @patch.object(LiberoSession, "start_server", lambda *a: None)
     @patch.object(LiberoSession, "call", simulator)
     @patch.object(Kernel, "start", lambda *a: None)
